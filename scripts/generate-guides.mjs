@@ -2,7 +2,18 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, SITE, getGuide } from '../src/guides-data.js';
-import { DEVCLEAN_HREF, GUMROAD_HREF, LASTMOD, PDFLOCAL_HREF, QRLOCAL_HREF, SHEETFIX_HREF } from '../src/lib/site.js';
+import {
+  CSP,
+  DEVCLEAN_HREF,
+  KBEAUTY_HREF,
+  LASTMOD,
+  OG_IMAGE,
+  PDFLOCAL_HREF,
+  QRLOCAL_HREF,
+  SHEETFIX_HREF,
+  gumroadFooterHref,
+  sisterHref
+} from '../src/lib/site.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -81,6 +92,8 @@ function renderGuide(guide) {
 <html lang="${guide.lang}">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="${CSP}" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>${escapeHtml(guide.title)} · ImgClean Local</title>
     <meta name="description" content="${escapeHtml(guide.description)}" />
@@ -94,10 +107,14 @@ function renderGuide(guide) {
     <meta property="og:url" content="${canonical}" />
     <meta property="og:title" content="${escapeHtml(guide.title)}" />
     <meta property="og:description" content="${escapeHtml(guide.description)}" />
+    <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="${isKo ? 'ko_KR' : 'en_US'}" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(guide.title)}" />
     <meta name="twitter:description" content="${escapeHtml(guide.description)}" />
+    <meta name="twitter:image" content="${OG_IMAGE}" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -118,7 +135,7 @@ function renderGuide(guide) {
         </div>
       </div>
     </header>
-    <main class="wrap" id="guide-main">
+    <main class="wrap" id="guide-main" tabindex="-1">
       <article class="landing">
         <p class="landing-kicker">${isKo ? '이미지 작업 가이드' : 'Image workflow guide'}</p>
         <h1>${escapeHtml(guide.h1)}</h1>
@@ -162,7 +179,16 @@ function renderGuide(guide) {
       </article>
     </main>
     <footer class="footer">
-      <div class="wrap">${isKo ? 'ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다' : 'ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs'} · <a class="footer-link" href="${SHEETFIX_HREF}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 SheetFix Local' : 'Sister utility SheetFix Local'}</a> · <a class="footer-link" href="${DEVCLEAN_HREF}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 DevClean Local' : 'Sister utility DevClean Local'}</a> · <a class="footer-link" href="${PDFLOCAL_HREF}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 PDF Local' : 'Sister utility PDF Local'}</a> · <a class="footer-link" href="${QRLOCAL_HREF}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 QRLocal' : 'Sister utility QRLocal'}</a> · <a class="footer-link" href="${GUMROAD_HREF}" target="_blank" rel="noopener noreferrer">${isKo ? 'Gumroad 스토어' : 'Gumroad Store'}</a></div>
+      <div class="wrap">${isKo ? 'ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다' : 'ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs'}
+        <nav class="footer-nav" aria-label="${isKo ? '자매 도구' : 'Sister tools'}">
+          <a class="footer-link" href="${sisterHref(SHEETFIX_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 SheetFix Local' : 'Sister utility SheetFix Local'}</a>
+          <a class="footer-link" href="${sisterHref(DEVCLEAN_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 DevClean Local' : 'Sister utility DevClean Local'}</a>
+          <a class="footer-link" href="${sisterHref(PDFLOCAL_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 PDF Local' : 'Sister utility PDF Local'}</a>
+          <a class="footer-link" href="${sisterHref(QRLOCAL_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 QRLocal' : 'Sister utility QRLocal'}</a>
+          <a class="footer-link" href="${sisterHref(KBEAUTY_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 K-Beauty Local' : 'Sister utility K-Beauty Local'}</a>
+          <a class="footer-link" href="${gumroadFooterHref(isKo ? 'kr' : 'en')}" target="_blank" rel="noopener noreferrer">${isKo ? 'Gumroad 스토어' : 'Gumroad Store'}</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>

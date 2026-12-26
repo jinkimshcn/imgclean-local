@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="google-site-verification" content="mxK98tR5WlJCBDQMYTrxXlJ8VPRVt_---oWSYVXvLMU" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>ImgClean Local · 이미지 변환 압축, 리사이즈, EXIF 제거, 비율 자르기, 워터마크 PDF, Base64 파비콘 | Convert compress resize strip EXIF crop watermark PDF Base64 favicon</title>
-    <meta name="description" content="브라우저에서만 처리하는 이미지 도구. WebP PNG JPEG 변환과 압축, 유튜브 블로그 리사이즈, EXIF GPS 제거, 16:9 9:16 자르기와 패딩, 일괄 워터마크, 이미지 PDF, Base64와 파비콘 팩. Browser-only image convert, compress, resize, EXIF strip, crop pad, watermark, PDF, Base64 and favicon pack. Images never leave your device." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'self';" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>ImgClean Local · 로컬 이미지 변환 압축 리사이즈 EXIF 제거</title>
+    <meta name="description" content="브라우저에서만 처리하는 이미지 도구. WebP PNG JPEG 변환과 압축, 리사이즈, EXIF GPS 제거, 자르기, 워터마크, PDF, Base64. 이미지가 기기 밖으로 나가지 않습니다" />
     <meta name="keywords" content="WebP, PNG, JPEG, compress image, EXIF strip, GPS metadata, YouTube thumbnail, OG image, favicon, Base64, watermark, images to PDF, 이미지 압축, EXIF 제거, 이미지 리사이즈, 워터마크, 이미지 PDF" />
     <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#0b0d11" />
@@ -15,13 +17,18 @@
     <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/" />
-    <meta property="og:title" content="ImgClean Local · Convert, compress, resize, strip EXIF, crop, watermark, PDF, Base64, favicon" />
+    <meta property="og:title" content="ImgClean Local · Convert, compress, resize, and strip EXIF locally" />
     <meta property="og:description" content="100% Local — Images Never Leave Your Device. Convert WebP PNG JPEG, resize social presets, strip EXIF GPS, crop or pad ratios, watermark batches, build PDFs, export Base64 and favicon packs in the browser." />
+    <meta property="og:image" content="https://jinkimshcn.github.io/imgclean-local/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ImgClean Local — 100% local image utility" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ImgClean Local · 100% Local image utility" />
     <meta name="twitter:description" content="100% Local — Images Never Leave Your Device. Browser-only convert, compress, resize, EXIF strip, crop pad, watermark, PDF, Base64, and favicon pack." />
+    <meta name="twitter:image" content="https://jinkimshcn.github.io/imgclean-local/og-card.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -146,6 +153,8 @@
   </head>
   <body>
     <a class="skip" href="#tool" data-i18n="skip">도구로 건너뛰기</a>
+    <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="visually-hidden" role="alert" aria-atomic="true"></div>
     <header class="topbar">
       <div class="wrap topbar-inner">
         <div class="brand-block">
@@ -166,7 +175,8 @@
         <div class="privacy privacy-hero" data-i18n="privacyBadge">100% 로컬 — 이미지가 기기 밖으로 나가지 않습니다</div>
       </section>
 
-      <section id="tool">
+      <section id="tool" tabindex="-1">
+        <nav class="tool-nav" aria-label="이미지 도구" data-i18n-aria="toolNav">
         <div class="tabs" role="tablist">
           <button class="tab" id="tab-convert" type="button" role="tab" aria-selected="true" data-i18n="tabConvert">변환·압축</button>
           <button class="tab" id="tab-resize" type="button" role="tab" aria-selected="false" data-i18n="tabResize">리사이즈·소셜 프리셋</button>
@@ -176,6 +186,7 @@
           <button class="tab" id="tab-watermark" type="button" role="tab" aria-selected="false" data-i18n="tabWatermark">일괄 워터마크 스튜디오</button>
           <button class="tab" id="tab-to-pdf" type="button" role="tab" aria-selected="false" data-i18n="tabPdf">이미지 PDF·인쇄 시트</button>
         </div>
+        </nav>
 
         <section class="panel active" id="panel-convert" role="tabpanel">
           <h2 data-i18n="tabConvert">변환·압축</h2>
@@ -230,6 +241,7 @@
           <div class="file-list" id="convert-list"></div>
           <p class="error hidden" id="convert-error"></p>
         </section>
+        <script src="/boot-lang.js"></script>
 
         <section class="panel" id="panel-resize" role="tabpanel">
           <h2 data-i18n="tabResize">리사이즈·소셜 프리셋</h2>
@@ -523,6 +535,15 @@
           <p class="ok hidden" id="pdf-status"></p>
           <p class="error hidden" id="pdf-error"></p>
         </section>
+        <aside class="result-cta hidden" id="result-cta" aria-labelledby="result-cta-title">
+          <h2 id="result-cta-title" data-i18n="resultCtaTitle">다음 로컬 작업</h2>
+          <p class="lead" data-i18n="resultCtaLead">결과 파일을 받은 뒤 관련 로컬 도구로 이어서 작업할 수 있습니다</p>
+          <p class="result-cta-actions">
+            <a class="btn btn-primary" id="result-cta-primary" href="https://jinkimshcn.github.io/pdf-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=convert_pdf" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaPdf">PDF Local에서 PDF 정리</a>
+            <a class="btn" id="result-cta-secondary" href="https://jinkimshcn.github.io/qr-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=convert_qr" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaQr">QRLocal에서 QR 만들기</a>
+            <a class="btn" id="result-cta-store" href="https://jinkim6.gumroad.com/?utm_source=imgclean-local&amp;utm_medium=result_cta&amp;utm_campaign=convert_free&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaStore">Gumroad 무료 스타터 보기</a>
+          </p>
+        </aside>
       </section>
 
       <section class="below">
@@ -745,13 +766,17 @@
     <footer class="footer">
       <div class="wrap">
         <span data-i18n="footerNote">ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다</span>
-        · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerSheetFix">자매 도구 SheetFix Local</a>
-        · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerDevClean">자매 도구 DevClean Local</a>
-        · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerPdfLocal">자매 도구 PDF Local</a>
-        · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerQrLocal">자매 도구 QRLocal</a>
-        · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="footerGumroad">Gumroad 스토어</a>
+        <nav class="footer-nav" aria-label="자매 도구" data-i18n-aria="sisterNav">
+          <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerSheetFix">자매 도구 SheetFix Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerDevClean">자매 도구 DevClean Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerPdfLocal">자매 도구 PDF Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerQrLocal">자매 도구 QRLocal</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerKbeauty">자매 도구 K-Beauty Local</a>
+          <a class="footer-link" id="footer-gumroad" href="https://jinkim6.gumroad.com/?utm_source=imgclean-local&amp;utm_medium=footer_cta&amp;utm_campaign=store_home&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="footerGumroad">Gumroad 스토어</a>
+        </nav>
       </div>
     </footer>
+    <script src="/boot-lang.js"></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
