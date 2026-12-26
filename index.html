@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="mxK98tR5WlJCBDQMYTrxXlJ8VPRVt_---oWSYVXvLMU" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ImgClean Local · 이미지 변환 압축, 리사이즈, EXIF 제거, 비율 자르기, 워터마크 PDF, Base64 파비콘 | Convert compress resize strip EXIF crop watermark PDF Base64 favicon</title>
+    <meta name="description" content="브라우저에서만 처리하는 이미지 도구. WebP PNG JPEG 변환과 압축, 유튜브 블로그 리사이즈, EXIF GPS 제거, 16:9 9:16 자르기와 패딩, 일괄 워터마크, 이미지 PDF, Base64와 파비콘 팩. Browser-only image convert, compress, resize, EXIF strip, crop pad, watermark, PDF, Base64 and favicon pack. Images never leave your device." />
+    <meta name="keywords" content="WebP, PNG, JPEG, compress image, EXIF strip, GPS metadata, YouTube thumbnail, OG image, favicon, Base64, watermark, images to PDF, 이미지 압축, EXIF 제거, 이미지 리사이즈, 워터마크, 이미지 PDF" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/?lang=ko" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/" />
+    <meta property="og:title" content="ImgClean Local · Convert, compress, resize, strip EXIF, crop, watermark, PDF, Base64, favicon" />
+    <meta property="og:description" content="100% Local — Images Never Leave Your Device. Convert WebP PNG JPEG, resize social presets, strip EXIF GPS, crop or pad ratios, watermark batches, build PDFs, export Base64 and favicon packs in the browser." />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ImgClean Local · 100% Local image utility" />
+    <meta name="twitter:description" content="100% Local — Images Never Leave Your Device. Browser-only convert, compress, resize, EXIF strip, crop pad, watermark, PDF, Base64, and favicon pack." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <noscript>
+      <style>
+        #guide-en.hidden,
+        #faq-en.hidden,
+        #seo-guides-en.hidden { display: block !important; }
+      </style>
+    </noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://jinkimshcn.github.io/imgclean-local/#app",
+            "name": "ImgClean Local",
+            "alternateName": ["이미지클린 로컬"],
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": ["ko", "en"],
+            "description": "Browser-local image convert, compress, resize, EXIF strip, aspect crop or pad, batch watermark, images to PDF, Base64 Data URI, and favicon pack. Images never leave the device.",
+            "url": "https://jinkimshcn.github.io/imgclean-local/",
+            "featureList": [
+              "Convert and compress WebP, PNG, and JPEG with a live quality slider",
+              "Resize with aspect lock and YouTube, Shorts, OG, Instagram, Gumroad, and Adobe Stock presets",
+              "Inspect and strip EXIF GPS camera metadata by local Canvas re-encode",
+              "Center-crop or letterbox-pad to 16:9, 9:16, 1:1, 4:3, 4:5, and 1200:630",
+              "Generate Base64 CSS Data URI strings and a multi-size PNG favicon pack",
+              "Stamp custom text watermarks on one image or a batch with live Canvas preview",
+              "Combine local images into an A4, US Letter, or fit-to-image PDF",
+              "100% client-side processing with no image upload"
+            ],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://jinkimshcn.github.io/imgclean-local/#faq",
+            "url": "https://jinkimshcn.github.io/imgclean-local/",
+            "inLanguage": ["ko", "en"],
+            "isPartOf": { "@id": "https://jinkimshcn.github.io/imgclean-local/#app" },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "이미지가 서버로 올라가나요",
+                "inLanguage": "ko",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "올라가지 않습니다. ImgClean Local은 File, Canvas, Blob 같은 브라우저 API로만 처리하며 업로드, 계정, 외부 API가 없습니다"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "PNG를 WebP로 바꾸면 용량이 줄어드나요",
+                "inLanguage": "ko",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "사진과 많은 UI 이미지는 WebP가 PNG보다 작아지는 경우가 많습니다. 품질 슬라이더로 미리보기와 절감률을 확인하세요"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "EXIF와 GPS는 어떻게 지우나요",
+                "inLanguage": "ko",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "검사 탭에서 마커를 확인한 뒤 Canvas로 다시 인코딩하면 픽셀만 남아 EXIF GPS 카메라 정보가 빠집니다"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "워터마크와 PDF도 기기 안에서만 처리되나요",
+                "inLanguage": "ko",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "됩니다. 워터마크는 Canvas에 그리고 PDF는 브라우저에서 페이지를 씁니다. 파일은 업로드되지 않습니다"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do images leave the device",
+                "inLanguage": "en",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. ImgClean Local reads files with browser APIs and encodes on Canvas. There is no upload, account, or external API"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should I convert PNG to WebP",
+                "inLanguage": "en",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Convert photos and heavy UI assets to WebP when size matters. Keep PNG when every pixel and sharp 1px line must stay exact"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the EXIF stripper remove GPS",
+                "inLanguage": "en",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The inspector parses local markers. Strip redraws pixels onto Canvas and writes a new file without EXIF GPS camera blocks"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do watermark and PDF tools stay on this device",
+                "inLanguage": "en",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Watermarks draw on Canvas and the PDF writer builds pages in the browser. Files are not uploaded"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#tool" data-i18n="skip">도구로 건너뛰기</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <div class="brand" data-i18n="brand">ImgClean Local</div>
+          <div class="privacy" id="privacy-badge" data-i18n="privacyBadge">100% 로컬 — 이미지가 기기 밖으로 나가지 않습니다</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge" data-i18n="noNetwork">네트워크 요청 없음</span>
+          <button class="lang-btn" id="lang-toggle" type="button" data-i18n="langSwitch" data-i18n-aria="langSwitchAria">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1 data-i18n="brand">ImgClean Local</h1>
+        <p data-i18n="tagline">변환, 압축, 리사이즈, 메타데이터 제거, 워터마크, PDF 만들기를 브라우저에서 바로 처리합니다</p>
+        <div class="privacy privacy-hero" data-i18n="privacyBadge">100% 로컬 — 이미지가 기기 밖으로 나가지 않습니다</div>
+      </section>
+
+      <section id="tool">
+        <div class="tabs" role="tablist">
+          <button class="tab" id="tab-convert" type="button" role="tab" aria-selected="true" data-i18n="tabConvert">변환·압축</button>
+          <button class="tab" id="tab-resize" type="button" role="tab" aria-selected="false" data-i18n="tabResize">리사이즈·소셜 프리셋</button>
+          <button class="tab" id="tab-exif" type="button" role="tab" aria-selected="false" data-i18n="tabExif">EXIF·메타데이터 제거</button>
+          <button class="tab" id="tab-crop" type="button" role="tab" aria-selected="false" data-i18n="tabCrop">비율·패딩/자르기</button>
+          <button class="tab" id="tab-export" type="button" role="tab" aria-selected="false" data-i18n="tabExport">Base64·파비콘 팩</button>
+          <button class="tab" id="tab-watermark" type="button" role="tab" aria-selected="false" data-i18n="tabWatermark">일괄 워터마크 스튜디오</button>
+          <button class="tab" id="tab-to-pdf" type="button" role="tab" aria-selected="false" data-i18n="tabPdf">이미지 PDF·인쇄 시트</button>
+        </div>
+
+        <section class="panel active" id="panel-convert" role="tabpanel">
+          <h2 data-i18n="tabConvert">변환·압축</h2>
+          <p class="lead" data-i18n="convertLead">WebP, PNG, JPEG로 바꾸고 품질을 조절한 뒤 용량과 절감률을 바로 확인합니다</p>
+          <div class="dropzone" id="convert-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <span data-i18n="dropMulti">여러 파일을 한 번에 놓을 수 있습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="convert-file" type="file" accept="image/*" multiple hidden /></label>
+              <button class="btn" id="convert-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field">
+              <label for="convert-format" data-i18n="outputFormat">출력 형식</label>
+              <select id="convert-format">
+                <option value="webp">WebP</option>
+                <option value="jpeg">JPEG</option>
+                <option value="png">PNG</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="convert-quality" data-i18n="quality">품질</label>
+              <div class="range-row">
+                <input id="convert-quality" type="range" min="10" max="100" value="80" />
+                <span class="meta" id="convert-quality-value">80%</span>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat-label" data-i18n="beforeSize">변환 전</span><strong id="convert-before">—</strong></div>
+            <div class="stat"><span class="stat-label" data-i18n="afterSize">변환 후</span><strong id="convert-after">—</strong></div>
+            <div class="stat"><span class="stat-label" data-i18n="savings">절감률</span><strong id="convert-savings">—</strong></div>
+            <div class="stat"><span class="stat-label" data-i18n="filesQueued">대기 파일</span><strong id="convert-count">0</strong></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="convert-run" type="button" data-i18n="processBatch">일괄 처리</button>
+            <button class="btn" id="convert-zip" type="button" data-i18n="downloadZip">ZIP으로 받기</button>
+            <button class="btn" id="convert-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
+          </div>
+          <div class="grid-2">
+            <div class="preview-block">
+              <h3 data-i18n="previewBefore">원본 미리보기</h3>
+              <div class="preview-frame" id="convert-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+            <div class="preview-block">
+              <h3 data-i18n="previewAfter">결과 미리보기</h3>
+              <div class="preview-frame" id="convert-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+          </div>
+          <div class="file-list" id="convert-list"></div>
+          <p class="error hidden" id="convert-error"></p>
+        </section>
+
+        <section class="panel" id="panel-resize" role="tabpanel">
+          <h2 data-i18n="tabResize">리사이즈·소셜 프리셋</h2>
+          <p class="lead" data-i18n="resizeLead">가로세로 픽셀을 지정하거나 YouTube, Shorts, OG, Instagram, Gumroad, Adobe Stock 프리셋을 씁니다</p>
+          <div class="dropzone" id="resize-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="resize-file" type="file" accept="image/*" hidden /></label>
+              <button class="btn" id="resize-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <p class="meta" id="resize-source">—</p>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field">
+              <label for="resize-width" data-i18n="width">가로 px</label>
+              <input id="resize-width" type="number" min="1" max="16384" value="1280" />
+            </div>
+            <div class="field">
+              <label for="resize-height" data-i18n="height">세로 px</label>
+              <input id="resize-height" type="number" min="1" max="16384" value="720" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="check"><input id="resize-lock" type="checkbox" checked /> <span data-i18n="lockRatio">비율 고정</span></label>
+          </div>
+          <p class="stat-label" data-i18n="presets">프리셋</p>
+          <div class="preset-row" id="resize-presets"></div>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="resize-run" type="button" data-i18n="applyResize">리사이즈 적용</button>
+            <button class="btn" id="resize-download" type="button" data-i18n="downloadOne">받기</button>
+          </div>
+          <div class="grid-2">
+            <div class="preview-block">
+              <h3 data-i18n="previewBefore">원본 미리보기</h3>
+              <div class="preview-frame" id="resize-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+            <div class="preview-block">
+              <h3 data-i18n="previewAfter">결과 미리보기</h3>
+              <div class="preview-frame" id="resize-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+          </div>
+          <p class="error hidden" id="resize-error"></p>
+        </section>
+
+        <section class="panel" id="panel-exif" role="tabpanel">
+          <h2 data-i18n="tabExif">EXIF·메타데이터 제거</h2>
+          <p class="lead" data-i18n="exifLead">크기, MIME, 용량, EXIF 여부를 확인하고 Canvas 재인코딩으로 EXIF GPS 카메라 정보를 지웁니다</p>
+          <div class="dropzone" id="exif-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="exif-file" type="file" accept="image/*" hidden /></label>
+              <button class="btn" id="exif-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat-label" data-i18n="dimensions">크기</span><strong id="exif-dims">—</strong></div>
+            <div class="stat"><span class="stat-label" data-i18n="mime">MIME</span><strong id="exif-mime">—</strong></div>
+            <div class="stat"><span class="stat-label" data-i18n="fileSize">파일 용량</span><strong id="exif-size">—</strong></div>
+            <div class="stat"><span class="stat-label">EXIF / GPS</span><strong id="exif-flags">—</strong></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn" id="exif-inspect" type="button" data-i18n="inspect">정보 확인</button>
+            <button class="btn btn-primary" id="exif-strip" type="button" data-i18n="stripExif">메타데이터 제거 후 받기</button>
+          </div>
+          <div class="preview-block">
+            <h3 data-i18n="previewBefore">원본 미리보기</h3>
+            <div class="preview-frame" id="exif-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+          </div>
+          <p class="ok hidden" id="exif-status"></p>
+          <p class="error hidden" id="exif-error"></p>
+        </section>
+
+        <section class="panel" id="panel-crop" role="tabpanel">
+          <h2 data-i18n="tabCrop">비율·패딩/자르기</h2>
+          <p class="lead" data-i18n="cropLead">16:9, 9:16, 1:1, 4:3, 4:5, 1200:630으로 가운데 자르기 또는 레터박스 패딩을 적용합니다</p>
+          <div class="dropzone" id="crop-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="crop-file" type="file" accept="image/*" hidden /></label>
+              <button class="btn" id="crop-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field">
+              <label for="crop-ratio" data-i18n="ratio">목표 비율</label>
+              <select id="crop-ratio">
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+                <option value="1:1">1:1</option>
+                <option value="4:3">4:3</option>
+                <option value="4:5">4:5</option>
+                <option value="1200:630">1200:630</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="crop-mode" data-i18n="modeCrop">가운데 자르기</label>
+              <select id="crop-mode">
+                <option value="crop" data-i18n="modeCrop">가운데 자르기</option>
+                <option value="pad" data-i18n="modePad">레터박스 패딩</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="check"><input type="radio" name="crop-fill" value="dark" checked /> <span data-i18n="fillDark">어두운 배경</span></label>
+            <label class="check"><input type="radio" name="crop-fill" value="light" /> <span data-i18n="fillLight">밝은 배경</span></label>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="crop-run" type="button" data-i18n="applyCrop">비율 적용</button>
+            <button class="btn" id="crop-download" type="button" data-i18n="downloadOne">받기</button>
+          </div>
+          <div class="grid-2">
+            <div class="preview-block">
+              <h3 data-i18n="previewBefore">원본 미리보기</h3>
+              <div class="preview-frame" id="crop-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+            <div class="preview-block">
+              <h3 data-i18n="previewAfter">결과 미리보기</h3>
+              <div class="preview-frame" id="crop-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+          </div>
+          <p class="meta" id="crop-result-meta">—</p>
+          <p class="error hidden" id="crop-error"></p>
+        </section>
+
+        <section class="panel" id="panel-export" role="tabpanel">
+          <h2 data-i18n="tabExport">Base64·파비콘 팩</h2>
+          <p class="lead" data-i18n="exportLead">Base64와 CSS Data URI를 만들거나 16, 32, 180, 512 PNG 파비콘 팩을 로컬에서 보냅니다</p>
+          <div class="dropzone" id="export-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="export-file" type="file" accept="image/*" hidden /></label>
+              <button class="btn" id="export-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="export-base64" type="button" data-i18n="generateBase64">Base64 만들기</button>
+            <button class="btn" id="export-copy-b64" type="button" data-i18n="copyBase64">Base64 복사</button>
+            <button class="btn" id="export-copy-css" type="button" data-i18n="copyCss">CSS Data URI 복사</button>
+            <button class="btn" id="export-favicon" type="button" data-i18n="exportFavicon">파비콘 팩 받기</button>
+          </div>
+          <div class="field">
+            <label for="export-b64" data-i18n="base64Output">Base64 / Data URI</label>
+            <textarea id="export-b64" readonly></textarea>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="export-css" data-i18n="cssOutput">CSS Data URI</label>
+            <textarea id="export-css" readonly></textarea>
+          </div>
+          <p class="warn hidden" id="export-warn"></p>
+          <p class="ok hidden" id="export-status"></p>
+          <div class="preview-block" style="margin-top:12px">
+            <h3 data-i18n="previewBefore">원본 미리보기</h3>
+            <div class="preview-frame" id="export-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+          </div>
+          <div class="preset-row" id="favicon-preview" style="margin-top:12px"></div>
+          <p class="error hidden" id="export-error"></p>
+        </section>
+
+        <section class="panel" id="panel-watermark" role="tabpanel">
+          <h2 data-i18n="tabWatermark">일괄 워터마크 스튜디오</h2>
+          <p class="lead" data-i18n="watermarkLead">문구, 불투명도, 글자 크기, 회전, 색, 타일 또는 모서리 배치를 Canvas에서 바로 미리보고 한 장 또는 여러 장에 적용합니다</p>
+          <div class="dropzone" id="watermark-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <span data-i18n="dropMulti">여러 파일을 한 번에 놓을 수 있습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="watermark-file" type="file" accept="image/*" multiple hidden /></label>
+              <button class="btn" id="watermark-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field">
+              <label for="watermark-text" data-i18n="watermarkText">워터마크 문구</label>
+              <input id="watermark-text" type="text" value="ImgClean Local" />
+            </div>
+            <div class="field">
+              <label for="watermark-mode" data-i18n="placement">배치</label>
+              <select id="watermark-mode">
+                <option value="tile" data-i18n="placeTile">타일 격자</option>
+                <option value="tl" data-i18n="placeTl">왼쪽 위</option>
+                <option value="tr" data-i18n="placeTr">오른쪽 위</option>
+                <option value="bl" data-i18n="placeBl">왼쪽 아래</option>
+                <option value="br" data-i18n="placeBr" selected>오른쪽 아래</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="watermark-opacity" data-i18n="opacity">불투명도</label>
+              <div class="range-row">
+                <input id="watermark-opacity" type="range" min="5" max="100" value="35" />
+                <span class="meta" id="watermark-opacity-value">35%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="watermark-size" data-i18n="fontSize">글자 크기</label>
+              <div class="range-row">
+                <input id="watermark-size" type="range" min="8" max="120" value="32" />
+                <span class="meta" id="watermark-size-value">32</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="watermark-rotation" data-i18n="rotation">회전</label>
+              <div class="range-row">
+                <input id="watermark-rotation" type="range" min="-180" max="180" value="-24" />
+                <span class="meta" id="watermark-rotation-value">-24°</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="watermark-color" data-i18n="watermarkColor">색</label>
+              <input id="watermark-color" type="color" value="#ffffff" />
+            </div>
+            <div class="field">
+              <label for="watermark-format" data-i18n="outputFormat">출력 형식</label>
+              <select id="watermark-format">
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+                <option value="jpeg">JPEG</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="watermark-quality" data-i18n="quality">품질</label>
+              <div class="range-row">
+                <input id="watermark-quality" type="range" min="10" max="100" value="90" />
+                <span class="meta" id="watermark-quality-value">90%</span>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="watermark-run" type="button" data-i18n="applyWatermark">워터마크 적용</button>
+            <button class="btn" id="watermark-download" type="button" data-i18n="downloadOne">받기</button>
+            <button class="btn" id="watermark-zip" type="button" data-i18n="downloadZip">ZIP으로 받기</button>
+            <button class="btn" id="watermark-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
+          </div>
+          <div class="grid-2">
+            <div class="preview-block">
+              <h3 data-i18n="previewBefore">원본 미리보기</h3>
+              <div class="preview-frame" id="watermark-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+            <div class="preview-block">
+              <h3 data-i18n="previewAfter">결과 미리보기</h3>
+              <div class="preview-frame" id="watermark-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            </div>
+          </div>
+          <div class="file-list" id="watermark-list"></div>
+          <p class="error hidden" id="watermark-error"></p>
+        </section>
+
+        <section class="panel" id="panel-to-pdf" role="tabpanel">
+          <h2 data-i18n="tabPdf">이미지 PDF·인쇄 시트</h2>
+          <p class="lead" data-i18n="pdfLead">여러 이미지를 A4, US Letter, 이미지 맞춤 용지로 묶고 여백을 정한 뒤 끌어서 순서를 바꿔 한 PDF로 만듭니다</p>
+          <div class="dropzone" id="pdf-drop">
+            <strong data-i18n="dropTitle">이미지 파일을 놓거나 선택하세요</strong>
+            <span data-i18n="dropHint">파일은 이 기기 안에서만 읽습니다</span>
+            <span data-i18n="dropMulti">여러 파일을 한 번에 놓을 수 있습니다</span>
+            <div class="row">
+              <label class="file-btn"><span data-i18n="pickFile">파일 선택</span><input id="pdf-file" type="file" accept="image/*" multiple hidden /></label>
+              <button class="btn" id="pdf-sample" type="button" data-i18n="loadSample">샘플 이미지 만들기</button>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field">
+              <label for="pdf-page" data-i18n="pageSize">용지</label>
+              <select id="pdf-page">
+                <option value="a4" data-i18n="pageA4">A4</option>
+                <option value="letter" data-i18n="pageLetter">US Letter</option>
+                <option value="fit" data-i18n="pageFit">이미지에 맞춤</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdf-margin" data-i18n="marginPt">여백 pt</label>
+              <input id="pdf-margin" type="number" min="0" max="144" value="36" />
+            </div>
+          </div>
+          <p class="meta" data-i18n="reorderHint">행을 끌어 순서를 바꾸거나 위아래 버튼을 씁니다</p>
+          <div class="stats">
+            <div class="stat"><span class="stat-label" data-i18n="pdfPages">페이지</span><strong id="pdf-count">0</strong></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="pdf-run" type="button" data-i18n="buildPdf">PDF 만들기</button>
+            <button class="btn" id="pdf-download" type="button" data-i18n="downloadPdf">PDF 받기</button>
+            <button class="btn" id="pdf-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
+          </div>
+          <div class="preview-block">
+            <h3 data-i18n="previewAfter">결과 미리보기</h3>
+            <div class="preview-frame" id="pdf-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+          </div>
+          <div class="file-list" id="pdf-list"></div>
+          <p class="ok hidden" id="pdf-status"></p>
+          <p class="error hidden" id="pdf-error"></p>
+        </section>
+      </section>
+
+      <section class="below">
+        <section class="guide" id="guide-ko" lang="ko">
+          <h2 data-i18n="homeGuidesTitle">이미지 작업 가이드</h2>
+          <p class="guide-lead">업로드 없이 변환, 압축, 메타데이터 제거, 리사이즈, 비율 맞춤, Base64, 워터마크, PDF 작업을 정리했습니다</p>
+          <article>
+            <h3>PNG JPG를 WebP로 로컬 변환</h3>
+            <p>변환·압축 탭에서 WebP를 고르고 품질을 조절한 뒤 전후 용량을 확인합니다</p>
+            <ol class="steps">
+              <li>PNG 또는 JPG를 놓습니다</li>
+              <li>출력 형식을 WebP로 두고 품질을 움직입니다</li>
+              <li>개별 파일 또는 ZIP을 받습니다</li>
+            </ol>
+            <button class="btn jump-btn" type="button" data-jump="convert">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>업로드 없이 이미지 압축</h3>
+            <p>JPEG 또는 WebP 품질을 낮춰 이 기기에서 용량을 줄입니다</p>
+            <button class="btn jump-btn" type="button" data-jump="convert">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>사진 EXIF GPS 제거</h3>
+            <p>마커를 확인한 뒤 Canvas 재인코딩으로 메타데이터를 지웁니다</p>
+            <button class="btn jump-btn" type="button" data-jump="exif">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>YouTube 블로그 소셜 리사이즈</h3>
+            <p>프리셋으로 1280×720, 1080×1920, 1200×630, 1080×1080을 맞춥니다</p>
+            <button class="btn jump-btn" type="button" data-jump="resize">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>16:9 9:16 1:1 자르기와 패딩</h3>
+            <p>가운데 자르기 또는 레터박스 패딩으로 목표 비율을 맞춥니다</p>
+            <button class="btn jump-btn" type="button" data-jump="crop">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>Base64 Data URI와 파비콘 팩</h3>
+            <p>용량 경고를 확인한 뒤 문자열을 복사하거나 PNG 파비콘 ZIP을 받습니다</p>
+            <button class="btn jump-btn" type="button" data-jump="export">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>이미지를 로컬에서 일괄 워터마크</h3>
+            <p>문구, 불투명도, 타일 또는 모서리 배치를 맞춘 뒤 한 장 또는 ZIP으로 받습니다</p>
+            <button class="btn jump-btn" type="button" data-jump="watermark">위 도구에서 바로 처리하기</button>
+          </article>
+          <article>
+            <h3>이미지를 오프라인 PDF로 변환</h3>
+            <p>A4, Letter, 이미지 맞춤 용지와 여백을 정하고 순서를 바꿔 한 PDF로 만듭니다</p>
+            <button class="btn jump-btn" type="button" data-jump="to-pdf">위 도구에서 바로 처리하기</button>
+          </article>
+        </section>
+
+        <section class="guide hidden" id="guide-en" lang="en">
+          <h2>Image workflow guides</h2>
+          <p class="guide-lead">Local steps for convert, compress, metadata strip, resize, aspect fit, Base64, watermark, and PDF export</p>
+          <article>
+            <h3>Convert PNG and JPG to WebP locally</h3>
+            <p>Use Convert & Compress, pick WebP, move quality, and read before/after size</p>
+            <ol class="steps">
+              <li>Drop PNG or JPG files</li>
+              <li>Set WebP and move the quality slider</li>
+              <li>Download one file or the ZIP</li>
+            </ol>
+            <button class="btn jump-btn" type="button" data-jump="convert">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Compress images without uploading</h3>
+            <p>Lower JPEG or WebP quality on this device and keep the originals local</p>
+            <button class="btn jump-btn" type="button" data-jump="convert">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Remove EXIF and GPS from photos</h3>
+            <p>Inspect markers, then re-encode on Canvas to drop metadata</p>
+            <button class="btn jump-btn" type="button" data-jump="exif">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Resize for YouTube, blog, and social</h3>
+            <p>Apply 1280×720, 1080×1920, 1200×630, and 1080×1080 presets</p>
+            <button class="btn jump-btn" type="button" data-jump="resize">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Crop and pad to 16:9, 9:16, and 1:1</h3>
+            <p>Center-crop or letterbox-pad to the target ratio</p>
+            <button class="btn jump-btn" type="button" data-jump="crop">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Image to Base64 Data URI and favicon pack</h3>
+            <p>Copy the string after the size warning, or download the PNG favicon ZIP</p>
+            <button class="btn jump-btn" type="button" data-jump="export">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Batch watermark images locally</h3>
+            <p>Set text, opacity, and tiled or corner placement, then download one file or a ZIP</p>
+            <button class="btn jump-btn" type="button" data-jump="watermark">Run this in the tool above</button>
+          </article>
+          <article>
+            <h3>Convert images to PDF offline</h3>
+            <p>Pick A4, Letter, or fit-to-image pages, set margins, reorder, and write one PDF</p>
+            <button class="btn jump-btn" type="button" data-jump="to-pdf">Run this in the tool above</button>
+          </article>
+        </section>
+
+        <details class="seo-guides" id="seo-guides-ko" lang="ko">
+          <summary>가이드</summary>
+          <p class="seo-guide-group">변환과 압축</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/png-jpg-to-webp-local-kr/">PNG JPG를 WebP로 로컬 변환</a></li>
+            <li><a href="./guides/compress-images-offline-privacy-kr/">업로드 없이 오프라인으로 이미지 압축</a></li>
+          </ul>
+          <p class="seo-guide-group">메타데이터</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/remove-exif-gps-metadata-local-kr/">사진 EXIF GPS 메타데이터 로컬 제거</a></li>
+          </ul>
+          <p class="seo-guide-group">리사이즈와 비율</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/resize-images-youtube-blog-presets-kr/">YouTube 블로그 소셜용 이미지 리사이즈</a></li>
+            <li><a href="./guides/aspect-ratio-crop-pad-guide-kr/">16:9 9:16 1:1로 이미지 자르기와 패딩</a></li>
+          </ul>
+          <p class="seo-guide-group">Base64와 파비콘</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/image-to-base64-favicon-guide-kr/">이미지 Base64 Data URI와 파비콘 생성</a></li>
+            <li><a href="./guides/create-favicon-pack-from-png-offline-kr/">PNG로 오프라인 파비콘 팩 만들기</a></li>
+          </ul>
+          <p class="seo-guide-group">워터마크와 PDF</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/batch-watermark-images-locally-kr/">이미지를 로컬에서 일괄 워터마크</a></li>
+            <li><a href="./guides/convert-images-to-pdf-offline-kr/">이미지를 오프라인 PDF로 변환</a></li>
+          </ul>
+          <p class="seo-guide-group">스톡과 블로그</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/upscale-resize-images-adobe-stock-4mp-kr/">Adobe Stock 4MP용 이미지 업스케일 리사이즈</a></li>
+            <li><a href="./guides/compress-webp-for-blog-seo-local-kr/">블로그 SEO용 WebP 로컬 압축</a></li>
+          </ul>
+          <p class="seo-guide-group">위치 정보</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/strip-gps-location-from-iphone-android-photos-kr/">아이폰 안드로이드 사진 GPS 위치 제거</a></li>
+          </ul>
+        </details>
+
+        <details class="seo-guides hidden" id="seo-guides-en" lang="en">
+          <summary>Guides</summary>
+          <p class="seo-guide-group">Convert and compress</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/png-jpg-to-webp-local/">Convert PNG and JPG to WebP Locally</a></li>
+            <li><a href="./guides/compress-images-offline-privacy/">Compress Images Offline Without Uploading</a></li>
+          </ul>
+          <p class="seo-guide-group">Metadata</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/remove-exif-gps-metadata-local/">Remove EXIF and GPS Metadata from Photos Locally</a></li>
+          </ul>
+          <p class="seo-guide-group">Resize and ratio</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/resize-images-youtube-blog-presets/">Resize Images for YouTube, Blog, and Social Presets</a></li>
+            <li><a href="./guides/aspect-ratio-crop-pad-guide/">Crop and Pad Images to 16:9, 9:16, and 1:1</a></li>
+          </ul>
+          <p class="seo-guide-group">Base64 and favicon</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/image-to-base64-favicon-guide/">Image to Base64 Data URI and Favicon Generator</a></li>
+            <li><a href="./guides/create-favicon-pack-from-png-offline/">Create a Favicon Pack from PNG Offline</a></li>
+          </ul>
+          <p class="seo-guide-group">Watermark and PDF</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/batch-watermark-images-locally/">Batch Watermark Images Locally</a></li>
+            <li><a href="./guides/convert-images-to-pdf-offline/">Convert Images to PDF Offline</a></li>
+          </ul>
+          <p class="seo-guide-group">Stock and blog</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/upscale-resize-images-adobe-stock-4mp/">Upscale and Resize Images for Adobe Stock 4MP</a></li>
+            <li><a href="./guides/compress-webp-for-blog-seo-local/">Compress WebP for Blog SEO Locally</a></li>
+          </ul>
+          <p class="seo-guide-group">Location data</p>
+          <ul class="seo-guide-list">
+            <li><a href="./guides/strip-gps-location-from-iphone-android-photos/">Strip GPS Location from iPhone and Android Photos</a></li>
+          </ul>
+        </details>
+
+        <section class="faq" id="faq-ko" lang="ko">
+          <h2>자주 묻는 질문</h2>
+          <details>
+            <summary>이미지가 서버로 올라가나요</summary>
+            <p>올라가지 않습니다. ImgClean Local은 File, Canvas, Blob 같은 브라우저 API로만 처리하며 업로드, 계정, 외부 API가 없습니다</p>
+          </details>
+          <details>
+            <summary>PNG를 WebP로 바꾸면 용량이 줄어드나요</summary>
+            <p>사진과 많은 UI 이미지는 WebP가 PNG보다 작아지는 경우가 많습니다. 품질 슬라이더로 미리보기와 절감률을 확인하세요</p>
+          </details>
+          <details>
+            <summary>EXIF와 GPS는 어떻게 지우나요</summary>
+            <p>검사 탭에서 마커를 확인한 뒤 Canvas로 다시 인코딩하면 픽셀만 남아 EXIF GPS 카메라 정보가 빠집니다</p>
+          </details>
+          <details>
+            <summary>워터마크와 PDF도 기기 안에서만 처리되나요</summary>
+            <p>됩니다. 워터마크는 Canvas에 그리고 PDF는 브라우저에서 페이지를 씁니다. 파일은 업로드되지 않습니다</p>
+          </details>
+        </section>
+
+        <section class="faq hidden" id="faq-en" lang="en">
+          <h2>FAQ</h2>
+          <details>
+            <summary>Do images leave the device</summary>
+            <p>No. ImgClean Local reads files with browser APIs and encodes on Canvas. There is no upload, account, or external API</p>
+          </details>
+          <details>
+            <summary>When should I convert PNG to WebP</summary>
+            <p>Convert photos and heavy UI assets to WebP when size matters. Keep PNG when every pixel and sharp 1px line must stay exact</p>
+          </details>
+          <details>
+            <summary>How does the EXIF stripper remove GPS</summary>
+            <p>The inspector parses local markers. Strip redraws pixels onto Canvas and writes a new file without EXIF GPS camera blocks</p>
+          </details>
+          <details>
+            <summary>Do watermark and PDF tools stay on this device</summary>
+            <p>Yes. Watermarks draw on Canvas and the PDF writer builds pages in the browser. Files are not uploaded</p>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span data-i18n="footerNote">ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다</span>
+        · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerSheetFix">자매 도구 SheetFix Local</a>
+        · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerDevClean">자매 도구 DevClean Local</a>
+        · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerPdfLocal">자매 도구 PDF Local</a>
+        · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer" data-i18n="footerQrLocal">자매 도구 QRLocal</a>
+        · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer" data-i18n="footerGumroad">Gumroad 스토어</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
