@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Remove EXIF and GPS Metadata from Photos Locally · ImgClean Local</title>
+    <meta name="description" content="Inspect photo dimensions, MIME, size, and EXIF presence, then strip EXIF and GPS by re-encoding on Canvas with no upload" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local-kr/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local/" />
+    <meta property="og:title" content="Remove EXIF and GPS Metadata from Photos Locally" />
+    <meta property="og:description" content="Inspect photo dimensions, MIME, size, and EXIF presence, then strip EXIF and GPS by re-encoding on Canvas with no upload" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Remove EXIF and GPS Metadata from Photos Locally" />
+    <meta name="twitter:description" content="Inspect photo dimensions, MIME, size, and EXIF presence, then strip EXIF and GPS by re-encoding on Canvas with no upload" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local/","mainEntity":[{"@type":"Question","name":"Does stripping upload the photo","acceptedAnswer":{"@type":"Answer","text":"No. Inspection reads bytes in memory. The clean file is a Canvas encode"}},{"@type":"Question","name":"Will pixels change","acceptedAnswer":{"@type":"Answer","text":"JPEG and WebP re-encode at high quality. PNG stays lossless. Metadata markers are dropped because Canvas writes pixels only"}},{"@type":"Question","name":"Can I check GPS before I strip","acceptedAnswer":{"@type":"Answer","text":"Yes. The inspector reports EXIF presence and GPS presence from local marker parsing"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to strip EXIF and GPS locally","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local/","description":"Inspect photo dimensions, MIME, size, and EXIF presence, then strip EXIF and GPS by re-encoding on Canvas with no upload","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open EXIF & Metadata Stripper and choose the photo"},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Read dimensions, MIME, file size, and the EXIF or GPS indicator"},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Click Strip metadata and download. The clean file is encoded in this tab"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=en">ImgClean Local</a>
+          <div class="privacy">100% Local — Images Never Leave Your Device</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No network requests</span>
+          <a class="lang-btn" href="../remove-exif-gps-metadata-local-kr/">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Image workflow guide</p>
+        <h1>Remove EXIF and GPS Metadata from Photos Locally</h1>
+        <p class="landing-lead">Phone photos often carry camera model, timestamps, and GPS. ImgClean Local inspects markers locally and writes a clean file by drawing pixels to Canvas</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=exif&lang=en">Open EXIF Stripper</a>
+          <a class="btn" href="../../?lang=en">ImgClean Local home</a>
+        </p>
+        <section>
+          <h2>What metadata leaks</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>GPS can pin a home or shoot location</h3>
+              <p>A JPEG APP1 EXIF block can store latitude and longitude from the phone</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>Camera and time tags identify a device</h3>
+              <p>Make, model, and DateTimeOriginal stay in the file after a simple rename</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Social re-uploads are not a reliable strip</h3>
+              <p>Some platforms keep a copy of the original, and a direct file share skips that rewrite</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Inspect then strip</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Signal</th><th>Meaning</th><th>Local action</th></tr></thead>
+              <tbody>
+                <tr><td>EXIF present</td><td>APP1 or PNG text/eXIf chunks exist</td><td>Re-encode on Canvas and download the clean file</td></tr>
+<tr><td>GPS present</td><td>TIFF IFD contains a GPS pointer</td><td>Strip before you send the photo outside the device</td></tr>
+<tr><td>EXIF absent</td><td>No metadata markers found</td><td>A re-encode is optional unless you also need a format change</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>How to strip EXIF and GPS locally</h2>
+          <ol class="steps"><li>Open EXIF &amp; Metadata Stripper and choose the photo</li>
+<li>Read dimensions, MIME, file size, and the EXIF or GPS indicator</li>
+<li>Click Strip metadata and download. The clean file is encoded in this tab</li></ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+              <summary>Does stripping upload the photo</summary>
+              <p>No. Inspection reads bytes in memory. The clean file is a Canvas encode</p>
+            </details>
+<details>
+              <summary>Will pixels change</summary>
+              <p>JPEG and WebP re-encode at high quality. PNG stays lossless. Metadata markers are dropped because Canvas writes pixels only</p>
+            </details>
+<details>
+              <summary>Can I check GPS before I strip</summary>
+              <p>Yes. The inspector reports EXIF presence and GPS presence from local marker parsing</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="../compress-images-offline-privacy/">Compress Images Offline Without Uploading</a></li>
+<li><a href="../png-jpg-to-webp-local/">Convert PNG and JPG to WebP Locally</a></li>
+<li><a href="../remove-exif-gps-metadata-local-kr/">사진 EXIF GPS 메타데이터 로컬 제거</a></li>
+            <li><a href="../../?lang=en">Back to ImgClean Local home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+    </footer>
+  </body>
+</html>

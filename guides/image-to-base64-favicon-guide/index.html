@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Image to Base64 Data URI and Favicon Generator · ImgClean Local</title>
+    <meta name="description" content="Generate Base64 and CSS Data URI strings with a byte-size warning, or export a 16, 32, 180, 512 PNG favicon pack locally" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide-kr/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide/" />
+    <meta property="og:title" content="Image to Base64 Data URI and Favicon Generator" />
+    <meta property="og:description" content="Generate Base64 and CSS Data URI strings with a byte-size warning, or export a 16, 32, 180, 512 PNG favicon pack locally" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Image to Base64 Data URI and Favicon Generator" />
+    <meta name="twitter:description" content="Generate Base64 and CSS Data URI strings with a byte-size warning, or export a 16, 32, 180, 512 PNG favicon pack locally" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide/","mainEntity":[{"@type":"Question","name":"Does Base64 generation upload the image","acceptedAnswer":{"@type":"Answer","text":"No. Bytes are encoded in the tab with a local Base64 writer"}},{"@type":"Question","name":"Why is there a size warning","acceptedAnswer":{"@type":"Answer","text":"A Data URI over 32KB is heavy for CSS. Over 100KB a normal file is the safer path"}},{"@type":"Question","name":"Which favicon files are in the pack","acceptedAnswer":{"@type":"Answer","text":"favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png at 180, and android-chrome-512x512.png"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to export Base64 or a favicon pack","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/image-to-base64-favicon-guide/","description":"Generate Base64 and CSS Data URI strings with a byte-size warning, or export a 16, 32, 180, 512 PNG favicon pack locally","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Base64 / Data URI & Favicon Pack and load the image"},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Generate Base64, copy the Data URI or CSS string, and read the size warning"},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Or download the favicon ZIP with 16, 32, 180, and 512 PNG files"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=en">ImgClean Local</a>
+          <div class="privacy">100% Local — Images Never Leave Your Device</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No network requests</span>
+          <a class="lang-btn" href="../image-to-base64-favicon-guide-kr/">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Image workflow guide</p>
+        <h1>Image to Base64 Data URI and Favicon Generator</h1>
+        <p class="landing-lead">A Data URI embeds the file in CSS or HTML. That is useful for tiny icons and costly for photos. The same tab also writes a multi-size PNG favicon pack</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=export&lang=en">Open Export</a>
+          <a class="btn" href="../../?lang=en">ImgClean Local home</a>
+        </p>
+        <section>
+          <h2>When Base64 helps or hurts</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>Tiny icons can skip an extra request</h3>
+              <p>A 16px mark in CSS can live as a Data URI if the payload stays small</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>Photos inflate HTML</h3>
+              <p>Base64 grows bytes by about one third and blocks caching of the image as its own file</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Favicons need several edges</h3>
+              <p>Browsers, Apple touch icons, and Android install prompts ask for 16, 32, 180, and 512</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Export choices</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Output</th><th>Use</th><th>Watch</th></tr></thead>
+              <tbody>
+                <tr><td>Raw Base64</td><td>Debug or embed in JSON</td><td>Keep the MIME next to the string</td></tr>
+<tr><td>CSS Data URI</td><td>background-image: url(...)</td><td>Warns at 32KB and 100KB</td></tr>
+<tr><td>Favicon pack</td><td>Site icons</td><td>PNG only, square cover crop</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>How to export Base64 or a favicon pack</h2>
+          <ol class="steps"><li>Open Base64 / Data URI &amp; Favicon Pack and load the image</li>
+<li>Generate Base64, copy the Data URI or CSS string, and read the size warning</li>
+<li>Or download the favicon ZIP with 16, 32, 180, and 512 PNG files</li></ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+              <summary>Does Base64 generation upload the image</summary>
+              <p>No. Bytes are encoded in the tab with a local Base64 writer</p>
+            </details>
+<details>
+              <summary>Why is there a size warning</summary>
+              <p>A Data URI over 32KB is heavy for CSS. Over 100KB a normal file is the safer path</p>
+            </details>
+<details>
+              <summary>Which favicon files are in the pack</summary>
+              <p>favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png at 180, and android-chrome-512x512.png</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="../png-jpg-to-webp-local/">Convert PNG and JPG to WebP Locally</a></li>
+<li><a href="../resize-images-youtube-blog-presets/">Resize Images for YouTube, Blog, and Social Presets</a></li>
+<li><a href="../image-to-base64-favicon-guide-kr/">이미지 Base64 Data URI와 파비콘 생성</a></li>
+            <li><a href="../../?lang=en">Back to ImgClean Local home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+    </footer>
+  </body>
+</html>

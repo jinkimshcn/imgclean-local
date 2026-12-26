@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Compress WebP for Blog SEO Locally · ImgClean Local</title>
+    <meta name="description" content="Convert and compress blog images to WebP in the browser with a quality slider, before/after size, and no upload so pages stay light for search" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local-kr/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local/" />
+    <meta property="og:title" content="Compress WebP for Blog SEO Locally" />
+    <meta property="og:description" content="Convert and compress blog images to WebP in the browser with a quality slider, before/after size, and no upload so pages stay light for search" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Compress WebP for Blog SEO Locally" />
+    <meta name="twitter:description" content="Convert and compress blog images to WebP in the browser with a quality slider, before/after size, and no upload so pages stay light for search" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local/","mainEntity":[{"@type":"Question","name":"Does WebP compression upload the blog image","acceptedAnswer":{"@type":"Answer","text":"No. The file is encoded on Canvas in this tab. There is no compressor API"}},{"@type":"Question","name":"Should every blog image become WebP","acceptedAnswer":{"@type":"Answer","text":"Photos usually shrink. Keep PNG when a screenshot needs exact 1px lines"}},{"@type":"Question","name":"What quality should a hero start at","acceptedAnswer":{"@type":"Answer","text":"Start near 80. Drop toward 70 if the file is still heavy, and raise it if edges look muddy"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to compress WebP for a blog locally","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/compress-webp-for-blog-seo-local/","description":"Convert and compress blog images to WebP in the browser with a quality slider, before/after size, and no upload so pages stay light for search","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Convert & Compress and drop the blog images"},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Set the output format to WebP and move the quality slider while you watch savings"},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Download the lighter files and keep the originals off the public folder"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=en">ImgClean Local</a>
+          <div class="privacy">100% Local — Images Never Leave Your Device</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No network requests</span>
+          <a class="lang-btn" href="../compress-webp-for-blog-seo-local-kr/">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Image workflow guide</p>
+        <h1>Compress WebP for Blog SEO Locally</h1>
+        <p class="landing-lead">Search pages slow down when hero images stay heavy. ImgClean Local writes WebP on Canvas so you can drop quality until the preview still looks clean</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=convert&lang=en">Open Convert &amp; Compress</a>
+          <a class="btn" href="../../?lang=en">ImgClean Local home</a>
+        </p>
+        <section>
+          <h2>Why blog WebP size matters</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>Largest Contentful Paint tracks the hero image</h3>
+              <p>A 3MB PNG hero delays the first useful paint on mobile</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>CMS uploads often keep the original</h3>
+              <p>Convert a copy locally before you drop the file into the editor</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Online compressors receive the unpublished post art</h3>
+              <p>A local encode keeps draft screenshots and product photos on this device</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Blog WebP targets</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Asset</th><th>Start quality</th><th>Check</th></tr></thead>
+              <tbody>
+                <tr><td>Hero photo</td><td>75 to 85</td><td>Faces and text stay readable at full width</td></tr>
+<tr><td>In-article screenshot</td><td>WebP 85 or PNG</td><td>1px UI lines should not blur</td></tr>
+<tr><td>Card thumbnail</td><td>60 to 75</td><td>The smaller file still reads at card size</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>How to compress WebP for a blog locally</h2>
+          <ol class="steps"><li>Open Convert &amp; Compress and drop the blog images</li>
+<li>Set the output format to WebP and move the quality slider while you watch savings</li>
+<li>Download the lighter files and keep the originals off the public folder</li></ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+              <summary>Does WebP compression upload the blog image</summary>
+              <p>No. The file is encoded on Canvas in this tab. There is no compressor API</p>
+            </details>
+<details>
+              <summary>Should every blog image become WebP</summary>
+              <p>Photos usually shrink. Keep PNG when a screenshot needs exact 1px lines</p>
+            </details>
+<details>
+              <summary>What quality should a hero start at</summary>
+              <p>Start near 80. Drop toward 70 if the file is still heavy, and raise it if edges look muddy</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="../png-jpg-to-webp-local/">Convert PNG and JPG to WebP Locally</a></li>
+<li><a href="../compress-images-offline-privacy/">Compress Images Offline Without Uploading</a></li>
+<li><a href="../compress-webp-for-blog-seo-local-kr/">블로그 SEO용 WebP 로컬 압축</a></li>
+            <li><a href="../../?lang=en">Back to ImgClean Local home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+    </footer>
+  </body>
+</html>

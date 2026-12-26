@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PNG JPG를 WebP로 로컬 변환 · ImgClean Local</title>
+    <meta name="description" content="브라우저에서 PNG와 JPG를 WebP로 바꾸고 품질 슬라이더와 변환 전후 용량을 확인합니다. 업로드가 없습니다" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local-kr/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local-kr/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local-kr/" />
+    <meta property="og:title" content="PNG JPG를 WebP로 로컬 변환" />
+    <meta property="og:description" content="브라우저에서 PNG와 JPG를 WebP로 바꾸고 품질 슬라이더와 변환 전후 용량을 확인합니다. 업로드가 없습니다" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PNG JPG를 WebP로 로컬 변환" />
+    <meta name="twitter:description" content="브라우저에서 PNG와 JPG를 WebP로 바꾸고 품질 슬라이더와 변환 전후 용량을 확인합니다. 업로드가 없습니다" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","url":"https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local-kr/","mainEntity":[{"@type":"Question","name":"WebP 변환 때 PNG나 JPG가 업로드되나요","acceptedAnswer":{"@type":"Answer","text":"아닙니다. ImgClean Local은 브라우저 API로 파일을 읽고 Canvas에서 WebP를 만듭니다. 업로드, 계정, 외부 API가 없습니다"}},{"@type":"Question","name":"품질은 어디서 시작하면 되나요","acceptedAnswer":{"@type":"Answer","text":"사진은 80 근처에서 시작합니다. 용량이 크면 60 쪽으로 내리고, 경계가 뭉개지면 90 쪽으로 올립니다"}},{"@type":"Question","name":"여러 파일을 한 번에 바꿀 수 있나요","acceptedAnswer":{"@type":"Answer","text":"여러 파일을 놓고 일괄 처리를 누른 뒤 개별 결과 또는 ZIP을 받으면 됩니다"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"PNG 또는 JPG를 WebP로 로컬 변환하는 순서","inLanguage":"ko","url":"https://jinkimshcn.github.io/imgclean-local/guides/png-jpg-to-webp-local-kr/","description":"브라우저에서 PNG와 JPG를 WebP로 바꾸고 품질 슬라이더와 변환 전후 용량을 확인합니다. 업로드가 없습니다","step":[{"@type":"HowToStep","position":1,"name":"단계 1","text":"변환·압축 탭에서 PNG 또는 JPG 파일을 하나 이상 놓습니다"},{"@type":"HowToStep","position":2,"name":"단계 2","text":"출력 형식을 WebP로 두고 품질 슬라이더를 10에서 100 사이로 움직입니다"},{"@type":"HowToStep","position":3,"name":"단계 3","text":"변환 전후 용량을 비교한 뒤 한 파일 또는 일괄 결과를 받습니다"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">본문으로 건너뛰기</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=ko">ImgClean Local</a>
+          <div class="privacy">100% 로컬 — 이미지가 기기 밖으로 나가지 않습니다</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">네트워크 요청 없음</span>
+          <a class="lang-btn" href="../png-jpg-to-webp-local/">EN</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">이미지 작업 가이드</p>
+        <h1>PNG JPG를 WebP로 로컬 변환</h1>
+        <p class="landing-lead">WebP는 PNG나 JPEG보다 사진과 UI 용량을 줄이는 경우가 많습니다. ImgClean Local은 Canvas에서 변환하므로 바이트가 기기 밖으로 나가지 않습니다</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=convert&lang=ko">변환·압축 열기</a>
+          <a class="btn" href="../../?lang=ko">ImgClean Local 홈</a>
+        </p>
+        <section>
+          <h2>WebP로 바꾸는 이유</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>PNG 사진이 무겁습니다</h3>
+              <p>PNG는 픽셀을 그대로 담아 블로그 이미지 하나가 수 MB가 되기 쉽습니다</p>
+              <p class="cause-index">원인 1</p>
+            </article>
+<article class="cause-card">
+              <h3>JPEG를 다시 저장하면 손상이 쌓입니다</h3>
+              <p>메신저나 CMS에서 JPEG를 다시 저장하면 게시 전에 한 번 더 압축됩니다</p>
+              <p class="cause-index">원인 2</p>
+            </article>
+<article class="cause-card">
+              <h3>온라인 변환기는 파일을 올립니다</h3>
+              <p>출처를 모르는 변환 사이트는 얼굴, 영수증, 미공개 제품 사진이 담긴 원본을 받습니다</p>
+              <p class="cause-index">원인 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>형식 선택과 로컬 처리</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>필요한 작업</th><th>유지할 형식</th><th>로컬 조치</th></tr></thead>
+              <tbody>
+                <tr><td>사이트용 사진을 줄이기</td><td>JPEG 또는 WebP</td><td>WebP로 바꾸고 미리보기가 깨끗할 때까지 품질을 낮춥니다</td></tr>
+<tr><td>투명 UI</td><td>PNG 또는 WebP</td><td>픽셀이 정확해야 하면 PNG, 용량이 더 중요하면 WebP를 씁니다</td></tr>
+<tr><td>원본 보관</td><td>PNG</td><td>복사본만 변환하고 원본 PNG는 공개 폴더 밖에 둡니다</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>PNG 또는 JPG를 WebP로 로컬 변환하는 순서</h2>
+          <ol class="steps"><li>변환·압축 탭에서 PNG 또는 JPG 파일을 하나 이상 놓습니다</li>
+<li>출력 형식을 WebP로 두고 품질 슬라이더를 10에서 100 사이로 움직입니다</li>
+<li>변환 전후 용량을 비교한 뒤 한 파일 또는 일괄 결과를 받습니다</li></ol>
+        </section>
+        <section class="faq">
+          <h2>자주 묻는 질문</h2>
+          <details>
+              <summary>WebP 변환 때 PNG나 JPG가 업로드되나요</summary>
+              <p>아닙니다. ImgClean Local은 브라우저 API로 파일을 읽고 Canvas에서 WebP를 만듭니다. 업로드, 계정, 외부 API가 없습니다</p>
+            </details>
+<details>
+              <summary>품질은 어디서 시작하면 되나요</summary>
+              <p>사진은 80 근처에서 시작합니다. 용량이 크면 60 쪽으로 내리고, 경계가 뭉개지면 90 쪽으로 올립니다</p>
+            </details>
+<details>
+              <summary>여러 파일을 한 번에 바꿀 수 있나요</summary>
+              <p>여러 파일을 놓고 일괄 처리를 누른 뒤 개별 결과 또는 ZIP을 받으면 됩니다</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>관련 가이드</h2>
+          <ul>
+            <li><a href="../compress-images-offline-privacy-kr/">업로드 없이 오프라인으로 이미지 압축</a></li>
+<li><a href="../resize-images-youtube-blog-presets-kr/">YouTube 블로그 소셜용 이미지 리사이즈</a></li>
+<li><a href="../png-jpg-to-webp-local/">Convert PNG and JPG to WebP Locally</a></li>
+            <li><a href="../../?lang=ko">ImgClean Local 홈으로 돌아가기</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다 · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">자매 도구 SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">자매 도구 DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">자매 도구 PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">자매 도구 QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a></div>
+    </footer>
+  </body>
+</html>

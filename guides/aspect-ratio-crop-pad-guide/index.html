@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Crop and Pad Images to 16:9, 9:16, and 1:1 · ImgClean Local</title>
+    <meta name="description" content="Center-crop or letterbox-pad images to 16:9, 9:16, 1:1, 4:3, 4:5, and 1200:630 with a solid dark or light fill, locally" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide-kr/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide/" />
+    <meta property="og:title" content="Crop and Pad Images to 16:9, 9:16, and 1:1" />
+    <meta property="og:description" content="Center-crop or letterbox-pad images to 16:9, 9:16, 1:1, 4:3, 4:5, and 1200:630 with a solid dark or light fill, locally" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Crop and Pad Images to 16:9, 9:16, and 1:1" />
+    <meta name="twitter:description" content="Center-crop or letterbox-pad images to 16:9, 9:16, 1:1, 4:3, 4:5, and 1200:630 with a solid dark or light fill, locally" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide/","mainEntity":[{"@type":"Question","name":"Does center crop keep the middle of the photo","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool computes a centered rectangle for the target ratio and draws that region"}},{"@type":"Question","name":"What does pad do to a wide image on 9:16","acceptedAnswer":{"@type":"Answer","text":"The full width stays. Dark or light bars fill the missing height"}},{"@type":"Question","name":"Can I change the fill color","acceptedAnswer":{"@type":"Answer","text":"Use the dark or light solid fill. Both stay local Canvas paints"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to crop or pad locally","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/aspect-ratio-crop-pad-guide/","description":"Center-crop or letterbox-pad images to 16:9, 9:16, 1:1, 4:3, 4:5, and 1200:630 with a solid dark or light fill, locally","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Aspect Ratio & Pad/Crop and load the image"},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Pick the target ratio, then choose center crop or letterbox pad"},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Set dark or light fill for pad, apply, and download"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=en">ImgClean Local</a>
+          <div class="privacy">100% Local — Images Never Leave Your Device</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No network requests</span>
+          <a class="lang-btn" href="../aspect-ratio-crop-pad-guide-kr/">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Image workflow guide</p>
+        <h1>Crop and Pad Images to 16:9, 9:16, and 1:1</h1>
+        <p class="landing-lead">A resize that ignores ratio stretches faces. Crop when extra edges can go. Pad when the whole subject must stay</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=crop&lang=en">Open Crop &amp; Pad</a>
+          <a class="btn" href="../../?lang=en">ImgClean Local home</a>
+        </p>
+        <section>
+          <h2>Crop versus pad</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>A phone photo is taller than 16:9</h3>
+              <p>Center crop keeps the middle band. Pad adds bars so the full frame remains</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>Shorts need 9:16</h3>
+              <p>A landscape still must lose sides or gain top and bottom fill</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>OG 1200:630 is wider than 16:9</h3>
+              <p>Treat 1200:630 as its own ratio instead of forcing 16:9 and hoping the card crops kindly</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Ratio jobs</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Ratio</th><th>Typical use</th><th>Safer mode</th></tr></thead>
+              <tbody>
+                <tr><td>16:9</td><td>YouTube and slides</td><td>Crop for photos, pad for diagrams</td></tr>
+<tr><td>9:16</td><td>Shorts and Reels</td><td>Pad if text sits near the edge</td></tr>
+<tr><td>1:1</td><td>Instagram square</td><td>Crop portraits from the center</td></tr>
+<tr><td>4:5</td><td>Portrait feed</td><td>Pad product shots</td></tr>
+<tr><td>4:3</td><td>Classic stills</td><td>Crop lightly</td></tr>
+<tr><td>1200:630</td><td>Blog OG</td><td>Pad logos, crop photos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>How to crop or pad locally</h2>
+          <ol class="steps"><li>Open Aspect Ratio &amp; Pad/Crop and load the image</li>
+<li>Pick the target ratio, then choose center crop or letterbox pad</li>
+<li>Set dark or light fill for pad, apply, and download</li></ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+              <summary>Does center crop keep the middle of the photo</summary>
+              <p>Yes. The tool computes a centered rectangle for the target ratio and draws that region</p>
+            </details>
+<details>
+              <summary>What does pad do to a wide image on 9:16</summary>
+              <p>The full width stays. Dark or light bars fill the missing height</p>
+            </details>
+<details>
+              <summary>Can I change the fill color</summary>
+              <p>Use the dark or light solid fill. Both stay local Canvas paints</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="../resize-images-youtube-blog-presets/">Resize Images for YouTube, Blog, and Social Presets</a></li>
+<li><a href="../image-to-base64-favicon-guide/">Image to Base64 Data URI and Favicon Generator</a></li>
+<li><a href="../aspect-ratio-crop-pad-guide-kr/">16:9 9:16 1:1로 이미지 자르기와 패딩</a></li>
+            <li><a href="../../?lang=en">Back to ImgClean Local home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+    </footer>
+  </body>
+</html>

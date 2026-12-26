@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Compress Images Offline Without Uploading · ImgClean Local</title>
+    <meta name="description" content="Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy-kr/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/" />
+    <meta property="og:title" content="Compress Images Offline Without Uploading" />
+    <meta property="og:description" content="Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Compress Images Offline Without Uploading" />
+    <meta name="twitter:description" content="Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/","mainEntity":[{"@type":"Question","name":"Can I compress images with the network off","acceptedAnswer":{"@type":"Answer","text":"Yes. After the page loads, encode runs on Canvas. No compressor API is called"}},{"@type":"Question","name":"Why did PNG stay the same size","acceptedAnswer":{"@type":"Answer","text":"PNG encode is lossless. Switch to JPEG or WebP when you need a smaller photo"}},{"@type":"Question","name":"Does a negative savings number mean failure","acceptedAnswer":{"@type":"Answer","text":"A larger result can happen if you convert a small JPEG to PNG. Pick a lossy format for photos"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to compress images offline","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/","description":"Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Convert & Compress and drop the images"},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Keep JPEG or WebP, then move the quality slider and watch the savings readout"},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Download the smaller files. The originals never leave the browser tab"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=en">ImgClean Local</a>
+          <div class="privacy">100% Local — Images Never Leave Your Device</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No network requests</span>
+          <a class="lang-btn" href="../compress-images-offline-privacy-kr/">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Image workflow guide</p>
+        <h1>Compress Images Offline Without Uploading</h1>
+        <p class="landing-lead">Compression is a local encode, not a cloud job. ImgClean Local redraws the pixels on Canvas and writes a smaller JPEG or WebP on this device</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=convert&lang=en">Open Convert &amp; Compress</a>
+          <a class="btn" href="../../?lang=en">ImgClean Local home</a>
+        </p>
+        <section>
+          <h2>Why offline compression matters</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>Client photos contain private detail</h3>
+              <p>A product shot, ID scan, or family photo should not sit on an unknown compressor disk</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>Quality 100 is rarely needed on the web</h3>
+              <p>Most screens cannot show the extra JPEG detail that doubles file size</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Batch uploads stall on weak networks</h3>
+              <p>A local batch keeps working on a plane, in a locked office, or behind a strict firewall</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Compression targets</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Asset</th><th>Start quality</th><th>Check</th></tr></thead>
+              <tbody>
+                <tr><td>Blog photo</td><td>75 to 85</td><td>Look at faces and text edges in the after preview</td></tr>
+<tr><td>UI screenshot</td><td>PNG or WebP 90</td><td>Keep PNG if 1px lines blur</td></tr>
+<tr><td>Thumbnail</td><td>60 to 75</td><td>Confirm the smaller file still reads at card size</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>How to compress images offline</h2>
+          <ol class="steps"><li>Open Convert &amp; Compress and drop the images</li>
+<li>Keep JPEG or WebP, then move the quality slider and watch the savings readout</li>
+<li>Download the smaller files. The originals never leave the browser tab</li></ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+              <summary>Can I compress images with the network off</summary>
+              <p>Yes. After the page loads, encode runs on Canvas. No compressor API is called</p>
+            </details>
+<details>
+              <summary>Why did PNG stay the same size</summary>
+              <p>PNG encode is lossless. Switch to JPEG or WebP when you need a smaller photo</p>
+            </details>
+<details>
+              <summary>Does a negative savings number mean failure</summary>
+              <p>A larger result can happen if you convert a small JPEG to PNG. Pick a lossy format for photos</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="../png-jpg-to-webp-local/">Convert PNG and JPG to WebP Locally</a></li>
+<li><a href="../remove-exif-gps-metadata-local/">Remove EXIF and GPS Metadata from Photos Locally</a></li>
+<li><a href="../compress-images-offline-privacy-kr/">업로드 없이 오프라인으로 이미지 압축</a></li>
+            <li><a href="../../?lang=en">Back to ImgClean Local home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+    </footer>
+  </body>
+</html>

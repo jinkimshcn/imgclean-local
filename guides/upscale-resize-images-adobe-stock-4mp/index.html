@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Upscale and Resize Images for Adobe Stock 4MP · ImgClean Local</title>
+    <meta name="description" content="Resize images toward Adobe Stock 4 megapixel needs with aspect lock and the 2880×1620 Adobe Stock preset, locally in the browser" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp-kr/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp/" />
+    <meta property="og:title" content="Upscale and Resize Images for Adobe Stock 4MP" />
+    <meta property="og:description" content="Resize images toward Adobe Stock 4 megapixel needs with aspect lock and the 2880×1620 Adobe Stock preset, locally in the browser" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Upscale and Resize Images for Adobe Stock 4MP" />
+    <meta name="twitter:description" content="Resize images toward Adobe Stock 4 megapixel needs with aspect lock and the 2880×1620 Adobe Stock preset, locally in the browser" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp/","mainEntity":[{"@type":"Question","name":"Does this upscale invent new detail","acceptedAnswer":{"@type":"Answer","text":"No. Canvas scales the existing pixels. A small source stays soft even after the pixel count rises"}},{"@type":"Question","name":"Is 2880×1620 enough for 4MP","acceptedAnswer":{"@type":"Answer","text":"Yes. 2880 times 1620 is 4,665,600 pixels, which is above the 4 megapixel floor"}},{"@type":"Question","name":"Does the resize upload the still","acceptedAnswer":{"@type":"Answer","text":"No. Width, height, and Canvas draw stay in the browser"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to resize for Adobe Stock 4MP","inLanguage":"en","url":"https://jinkimshcn.github.io/imgclean-local/guides/upscale-resize-images-adobe-stock-4mp/","description":"Resize images toward Adobe Stock 4 megapixel needs with aspect lock and the 2880×1620 Adobe Stock preset, locally in the browser","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Resize & Social Presets and load the still"},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Keep aspect lock on, or click the Adobe Stock 4.6MP 2880×1620 preset"},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Apply resize, check that width times height is at least 4,000,000, and download"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">Skip to guide</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=en">ImgClean Local</a>
+          <div class="privacy">100% Local — Images Never Leave Your Device</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">No network requests</span>
+          <a class="lang-btn" href="../upscale-resize-images-adobe-stock-4mp-kr/">한국어</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">Image workflow guide</p>
+        <h1>Upscale and Resize Images for Adobe Stock 4MP</h1>
+        <p class="landing-lead">Adobe Stock rejects stills under 4 megapixels. ImgClean Local resizes on Canvas with aspect lock and an Adobe Stock 2880×1620 preset so the pixel count clears that gate</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=resize&lang=en">Open Resize</a>
+          <a class="btn" href="../../?lang=en">ImgClean Local home</a>
+        </p>
+        <section>
+          <h2>Why 4MP is a hard gate</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>Stock review counts pixels, not file size</h3>
+              <p>A heavy JPEG can still fail if width times height stays under 4,000,000</p>
+              <p class="cause-index">Cause 1</p>
+            </article>
+<article class="cause-card">
+              <h3>A phone crop can drop below 4MP</h3>
+              <p>Tight crops of a 12MP photo often land under the minimum after you remove edges</p>
+              <p class="cause-index">Cause 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Stretching without a lock ruins the still</h3>
+              <p>Type one edge with aspect lock on, or apply the Adobe Stock preset</p>
+              <p class="cause-index">Cause 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>4MP resize map</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>Target</th><th>Pixels</th><th>Megapixels</th></tr></thead>
+              <tbody>
+                <tr><td>Adobe Stock minimum</td><td>about 2000×2000 or wider</td><td>4.0</td></tr>
+<tr><td>Adobe Stock preset in this tool</td><td>2880×1620</td><td>4.67</td></tr>
+<tr><td>Keep original if already above 4MP</td><td>source width × height</td><td>source count</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>How to resize for Adobe Stock 4MP</h2>
+          <ol class="steps"><li>Open Resize &amp; Social Presets and load the still</li>
+<li>Keep aspect lock on, or click the Adobe Stock 4.6MP 2880×1620 preset</li>
+<li>Apply resize, check that width times height is at least 4,000,000, and download</li></ol>
+        </section>
+        <section class="faq">
+          <h2>FAQ</h2>
+          <details>
+              <summary>Does this upscale invent new detail</summary>
+              <p>No. Canvas scales the existing pixels. A small source stays soft even after the pixel count rises</p>
+            </details>
+<details>
+              <summary>Is 2880×1620 enough for 4MP</summary>
+              <p>Yes. 2880 times 1620 is 4,665,600 pixels, which is above the 4 megapixel floor</p>
+            </details>
+<details>
+              <summary>Does the resize upload the still</summary>
+              <p>No. Width, height, and Canvas draw stay in the browser</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="../resize-images-youtube-blog-presets/">Resize Images for YouTube, Blog, and Social Presets</a></li>
+<li><a href="../aspect-ratio-crop-pad-guide/">Crop and Pad Images to 16:9, 9:16, and 1:1</a></li>
+<li><a href="../upscale-resize-images-adobe-stock-4mp-kr/">Adobe Stock 4MP용 이미지 업스케일 리사이즈</a></li>
+            <li><a href="../../?lang=en">Back to ImgClean Local home</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PNG로 오프라인 파비콘 팩 만들기 · ImgClean Local</title>
+    <meta name="description" content="브라우저에서 PNG를 16, 32, 180, 512 파비콘 팩으로 만들고 정사각 커버 자르기와 ZIP 받기를 합니다. 업로드가 없습니다" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0d11" />
+    <link rel="canonical" href="https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline-kr/" />
+    <link rel="alternate" hreflang="ko" href="https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline-kr/" />
+    <link rel="alternate" hreflang="en" href="https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline/" />
+    <link rel="alternate" hreflang="x-default" href="https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline-kr/" />
+    <meta property="og:title" content="PNG로 오프라인 파비콘 팩 만들기" />
+    <meta property="og:description" content="브라우저에서 PNG를 16, 32, 180, 512 파비콘 팩으로 만들고 정사각 커버 자르기와 ZIP 받기를 합니다. 업로드가 없습니다" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PNG로 오프라인 파비콘 팩 만들기" />
+    <meta name="twitter:description" content="브라우저에서 PNG를 16, 32, 180, 512 파비콘 팩으로 만들고 정사각 커버 자르기와 ZIP 받기를 합니다. 업로드가 없습니다" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","url":"https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline-kr/","mainEntity":[{"@type":"Question","name":"파비콘을 보낼 때 PNG가 업로드되나요","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 각 크기는 이 탭의 Canvas 커버 자르기이고, 그다음 로컬 ZIP입니다"}},{"@type":"Question","name":"PNG가 정사각형이 아니면 어떻게 되나요","acceptedAnswer":{"@type":"Answer","text":"도구가 가운데에서 커버 자르기를 해 각 아이콘이 정사각으로 남습니다"}},{"@type":"Question","name":"JPG나 WebP로 시작해도 되나요","acceptedAnswer":{"@type":"Answer","text":"브라우저가 파일을 디코드할 수 있으면 됩니다. 팩 자체는 항상 PNG입니다"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"PNG로 오프라인 파비콘 팩을 만드는 순서","inLanguage":"ko","url":"https://jinkimshcn.github.io/imgclean-local/guides/create-favicon-pack-from-png-offline-kr/","description":"브라우저에서 PNG를 16, 32, 180, 512 파비콘 팩으로 만들고 정사각 커버 자르기와 ZIP 받기를 합니다. 업로드가 없습니다","step":[{"@type":"HowToStep","position":1,"name":"단계 1","text":"Base64·파비콘 팩 탭에서 PNG를 엽니다"},{"@type":"HowToStep","position":2,"name":"단계 2","text":"파비콘 팩 받기를 누릅니다"},{"@type":"HowToStep","position":3,"name":"단계 3","text":"네 PNG 파일의 압축을 풀고 사이트 루트 또는 HTML이 기대하는 경로에 둡니다"}]}</script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">본문으로 건너뛰기</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-block">
+          <a class="brand" href="../../?lang=ko">ImgClean Local</a>
+          <div class="privacy">100% 로컬 — 이미지가 기기 밖으로 나가지 않습니다</div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">네트워크 요청 없음</span>
+          <a class="lang-btn" href="../create-favicon-pack-from-png-offline/">EN</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="guide-main">
+      <article class="landing">
+        <p class="landing-kicker">이미지 작업 가이드</p>
+        <h1>PNG로 오프라인 파비콘 팩 만들기</h1>
+        <p class="landing-lead">브라우저와 설치 안내는 여러 아이콘 크기를 요청합니다. ImgClean Local은 PNG를 Canvas에서 커버 자르고 팩을 로컬에서 씁니다</p>
+        <p class="landing-actions">
+          <a class="btn btn-primary jump-btn" href="../../?tab=export&lang=ko">보내기 열기</a>
+          <a class="btn" href="../../?lang=ko">ImgClean Local 홈</a>
+        </p>
+        <section>
+          <h2>파비콘 팩에 파일이 여러 개인 이유</h2>
+          <div class="cause-grid">
+            <article class="cause-card">
+              <h3>탭 아이콘은 16과 32를 씁니다</h3>
+              <p>브라우저가 512 PNG를 줄이면 탭 줄에서 흐려 보일 수 있습니다</p>
+              <p class="cause-index">원인 1</p>
+            </article>
+<article class="cause-card">
+              <h3>Apple 터치 아이콘은 180을 기대합니다</h3>
+              <p>홈 화면 북마크는 작은 파비콘을 쓰면 부드럽게 보입니다</p>
+              <p class="cause-index">원인 2</p>
+            </article>
+<article class="cause-card">
+              <h3>Android 설치 안내는 512를 요청합니다</h3>
+              <p>팩은 작은 아이콘 옆에 android-chrome-512x512.png를 씁니다</p>
+              <p class="cause-index">원인 3</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>팩 구성</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th>파일</th><th>픽셀</th><th>용도</th></tr></thead>
+              <tbody>
+                <tr><td>favicon-16x16.png</td><td>16×16</td><td>브라우저 탭</td></tr>
+<tr><td>favicon-32x32.png</td><td>32×32</td><td>작업 표시줄과 북마크</td></tr>
+<tr><td>apple-touch-icon.png</td><td>180×180</td><td>iOS 홈 화면</td></tr>
+<tr><td>android-chrome-512x512.png</td><td>512×512</td><td>Android 설치 아이콘</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>PNG로 오프라인 파비콘 팩을 만드는 순서</h2>
+          <ol class="steps"><li>Base64·파비콘 팩 탭에서 PNG를 엽니다</li>
+<li>파비콘 팩 받기를 누릅니다</li>
+<li>네 PNG 파일의 압축을 풀고 사이트 루트 또는 HTML이 기대하는 경로에 둡니다</li></ol>
+        </section>
+        <section class="faq">
+          <h2>자주 묻는 질문</h2>
+          <details>
+              <summary>파비콘을 보낼 때 PNG가 업로드되나요</summary>
+              <p>아닙니다. 각 크기는 이 탭의 Canvas 커버 자르기이고, 그다음 로컬 ZIP입니다</p>
+            </details>
+<details>
+              <summary>PNG가 정사각형이 아니면 어떻게 되나요</summary>
+              <p>도구가 가운데에서 커버 자르기를 해 각 아이콘이 정사각으로 남습니다</p>
+            </details>
+<details>
+              <summary>JPG나 WebP로 시작해도 되나요</summary>
+              <p>브라우저가 파일을 디코드할 수 있으면 됩니다. 팩 자체는 항상 PNG입니다</p>
+            </details>
+        </section>
+        <section class="related-guides">
+          <h2>관련 가이드</h2>
+          <ul>
+            <li><a href="../image-to-base64-favicon-guide-kr/">이미지 Base64 Data URI와 파비콘 생성</a></li>
+<li><a href="../png-jpg-to-webp-local-kr/">PNG JPG를 WebP로 로컬 변환</a></li>
+<li><a href="../create-favicon-pack-from-png-offline/">Create a Favicon Pack from PNG Offline</a></li>
+            <li><a href="../../?lang=ko">ImgClean Local 홈으로 돌아가기</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="wrap">ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다 · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">자매 도구 SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">자매 도구 DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">자매 도구 PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">자매 도구 QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a></div>
+    </footer>
+  </body>
+</html>
