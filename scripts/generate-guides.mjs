@@ -186,7 +186,7 @@ function renderGuide(guide) {
           <a class="footer-link" href="${sisterHref(PDFLOCAL_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 PDF Local' : 'Sister utility PDF Local'}</a>
           <a class="footer-link" href="${sisterHref(QRLOCAL_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 QRLocal' : 'Sister utility QRLocal'}</a>
           <a class="footer-link" href="${sisterHref(KBEAUTY_HREF, 'footer')}" target="_blank" rel="noopener noreferrer">${isKo ? '자매 도구 K-Beauty Local' : 'Sister utility K-Beauty Local'}</a>
-          <a class="footer-link" href="${gumroadFooterHref(isKo ? 'kr' : 'en')}" target="_blank" rel="noopener noreferrer">${isKo ? 'Gumroad 스토어' : 'Gumroad Store'}</a>
+          <a class="footer-link" href="${gumroadFooterHref(isKo ? 'kr' : 'en')}" target="_blank" rel="noopener noreferrer">${isKo ? '$0+ 무료 스타터' : '$0+ free starter'}</a>
         </nav>
       </div>
     </footer>

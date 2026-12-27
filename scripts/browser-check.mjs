@@ -51,6 +51,20 @@ async function main() {
   assert(await page.locator('#convert-after-preview img').count(), 'Convert preview missing');
   assert(await page.locator('#result-cta').isVisible(), 'Result CTA should appear after convert');
   assert(await page.locator('#result-cta-primary[href*="pdf-local"]').count(), 'Convert result CTA should point at PDF Local');
+  const enResultHref = await page.locator('#result-cta-store').getAttribute('href');
+  assert(
+    enResultHref ===
+      'https://jinkim6.gumroad.com/l/2027-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=result_cta&utm_campaign=freelance_starter_free&utm_content=en',
+    `EN result starter URL mismatch: ${enResultHref}`
+  );
+  const enFooterHref = await page.locator('#footer-gumroad').getAttribute('href');
+  assert(
+    enFooterHref ===
+      'https://jinkim6.gumroad.com/l/2027-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=freelance_starter_free&utm_content=en',
+    `EN footer starter URL mismatch: ${enFooterHref}`
+  );
+  const enStoreCopy = await page.locator('#result-cta-store').innerText();
+  assert(enStoreCopy.includes('$0+ free starter'), `EN starter copy missing: ${enStoreCopy}`);
   assert(await page.locator('#tool[tabindex="-1"]').count(), 'Skip target missing tabindex');
   assert(await page.locator('nav.tool-nav').count(), 'Tool nav landmark missing');
   assert(await page.locator('#live-polite[aria-live="polite"]').count(), 'Polite live region missing');
@@ -109,6 +123,14 @@ async function main() {
   const koBadge = await page.locator('#privacy-badge').innerText();
   assert(koBadge.includes('100% 로컬'), `Korean privacy badge missing: ${koBadge}`);
   assert(page.url().includes('lang=ko'), 'Language query missing after switch');
+  const koFooterHref = await page.locator('#footer-gumroad').getAttribute('href');
+  assert(
+    koFooterHref ===
+      'https://jinkim6.gumroad.com/l/2027-kr-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=freelance_starter_free&utm_content=kr',
+    `KR footer starter URL mismatch: ${koFooterHref}`
+  );
+  const koStoreCopy = await page.locator('#footer-gumroad').innerText();
+  assert(koStoreCopy.includes('$0+ 무료 스타터'), `KR starter copy missing: ${koStoreCopy}`);
 
   await page.goto(`${BASE}/guides/png-jpg-to-webp-local/?`, { waitUntil: 'networkidle' });
   assert((await page.locator('h1').innerText()).includes('Convert PNG and JPG to WebP'), 'Guide h1 missing');

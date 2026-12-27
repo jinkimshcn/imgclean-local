@@ -64,7 +64,9 @@ describe('static SEO guide pages', () => {
       assert.match(html, /connect-src 'none'/);
       assert.match(html, /id="guide-main" tabindex="-1"/);
       assert.equal(html.includes('apps.grok.bot'), false);
-      assert.match(html, /https:\/\/jinkim6\.gumroad\.com/);
+      assert.match(html, /https:\/\/jinkim6\.gumroad\.com\/l\/2027-(?:kr-)?free-freelance-invoice-expense-starter/);
+      assert.equal(html.includes('https://jinkim6.gumroad.com/?'), false);
+      assert.equal(html.includes('utm_campaign=store_home'), false);
       assert.equal(html.includes(guide.h1), true);
     });
   }

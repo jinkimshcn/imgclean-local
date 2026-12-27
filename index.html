@@ -32,7 +32,11 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script src="/boot-lang.js"></script>
     <noscript>
+      <style>
+        html.i18n-pending body { visibility: visible !important; }
+      </style>
       <style>
         #guide-en.hidden,
         #faq-en.hidden,
@@ -241,7 +245,6 @@
           <div class="file-list" id="convert-list"></div>
           <p class="error hidden" id="convert-error"></p>
         </section>
-        <script src="/boot-lang.js"></script>
 
         <section class="panel" id="panel-resize" role="tabpanel">
           <h2 data-i18n="tabResize">리사이즈·소셜 프리셋</h2>
@@ -537,11 +540,11 @@
         </section>
         <aside class="result-cta hidden" id="result-cta" aria-labelledby="result-cta-title">
           <h2 id="result-cta-title" data-i18n="resultCtaTitle">다음 로컬 작업</h2>
-          <p class="lead" data-i18n="resultCtaLead">결과 파일을 받은 뒤 관련 로컬 도구로 이어서 작업할 수 있습니다</p>
+          <p class="lead" data-i18n="resultCtaLead">결과 파일을 받은 뒤 관련 로컬 도구로 이어서 작업하거나, 이미지를 로컬에서 처리하는 프리랜서·크리에이터용 $0+ 무료 스타터를 받을 수 있습니다</p>
           <p class="result-cta-actions">
             <a class="btn btn-primary" id="result-cta-primary" href="https://jinkimshcn.github.io/pdf-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=convert_pdf" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaPdf">PDF Local에서 PDF 정리</a>
             <a class="btn" id="result-cta-secondary" href="https://jinkimshcn.github.io/qr-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=convert_qr" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaQr">QRLocal에서 QR 만들기</a>
-            <a class="btn" id="result-cta-store" href="https://jinkim6.gumroad.com/?utm_source=imgclean-local&amp;utm_medium=result_cta&amp;utm_campaign=convert_free&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaStore">Gumroad 무료 스타터 보기</a>
+            <a class="btn" id="result-cta-store" href="https://jinkim6.gumroad.com/l/2027-kr-free-freelance-invoice-expense-starter?utm_source=imgclean-local&amp;utm_medium=result_cta&amp;utm_campaign=freelance_starter_free&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="resultCtaStore">$0+ 무료 스타터 — 로컬 이미지 작업 프리랜서·크리에이터용</a>
           </p>
         </aside>
       </section>
@@ -772,7 +775,7 @@
           <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerPdfLocal">자매 도구 PDF Local</a>
           <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerQrLocal">자매 도구 QRLocal</a>
           <a class="footer-link" href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=imgclean-local&amp;utm_medium=sister_cta&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer" data-i18n="footerKbeauty">자매 도구 K-Beauty Local</a>
-          <a class="footer-link" id="footer-gumroad" href="https://jinkim6.gumroad.com/?utm_source=imgclean-local&amp;utm_medium=footer_cta&amp;utm_campaign=store_home&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="footerGumroad">Gumroad 스토어</a>
+          <a class="footer-link" id="footer-gumroad" href="https://jinkim6.gumroad.com/l/2027-kr-free-freelance-invoice-expense-starter?utm_source=imgclean-local&amp;utm_medium=footer_cta&amp;utm_campaign=freelance_starter_free&amp;utm_content=kr" target="_blank" rel="noopener noreferrer" data-i18n="footerGumroad">$0+ 무료 스타터</a>
         </nav>
       </div>
     </footer>

@@ -23,7 +23,8 @@ Twenty-four static SEO pages live under `guides/<slug>/index.html` (12 English +
 - PDF Local: https://jinkimshcn.github.io/pdf-local/
 - QRLocal: https://jinkimshcn.github.io/qr-local/
 - K-Beauty Local: https://jinkimshcn.github.io/kbeauty-local/
-- Gumroad Store: https://jinkim6.gumroad.com/?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=store_home
+- $0+ free starter (KR): https://jinkim6.gumroad.com/l/2027-kr-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=freelance_starter_free&utm_content=kr
+- $0+ free starter (EN): https://jinkim6.gumroad.com/l/2027-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=freelance_starter_free&utm_content=en
 
 ## Privacy
 

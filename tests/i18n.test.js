@@ -54,6 +54,18 @@ describe('i18n keys', () => {
     assert.match(STRINGS.ko.privacyBadge, /100% 로컬/);
   });
 
+  it('labels the $0+ free starter CTA in Korean and English', () => {
+    assert.match(STRINGS.ko.resultCtaStore, /\$0\+/);
+    assert.match(STRINGS.ko.resultCtaStore, /무료 스타터/);
+    assert.match(STRINGS.ko.resultCtaStore, /프리랜서/);
+    assert.match(STRINGS.ko.resultCtaStore, /크리에이터/);
+    assert.match(STRINGS.en.resultCtaStore, /\$0\+/);
+    assert.match(STRINGS.en.resultCtaStore, /free starter/i);
+    assert.match(STRINGS.en.resultCtaStore, /freelancers and creators who process images locally/);
+    assert.match(STRINGS.ko.footerGumroad, /\$0\+/);
+    assert.match(STRINGS.en.footerGumroad, /\$0\+/);
+  });
+
   it('keeps headings and labels free of trailing periods', () => {
     for (const key of HEADING_KEYS) {
       assert.equal(STRINGS.en[key].endsWith('.'), false, key);

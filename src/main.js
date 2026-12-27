@@ -65,38 +65,31 @@ function prefersReducedMotion() {
 const RESULT_NEXT = {
   convert: {
     primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'convert_pdf' },
-    secondary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'convert_qr' },
-    storeCampaign: 'convert_free'
+    secondary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'convert_qr' }
   },
   resize: {
     primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'resize_qr' },
-    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'resize_sheet' },
-    storeCampaign: 'resize_free'
+    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'resize_sheet' }
   },
   exif: {
     primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'exif_pdf' },
-    secondary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'exif_qr' },
-    storeCampaign: 'exif_free'
+    secondary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'exif_qr' }
   },
   crop: {
     primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'crop_qr' },
-    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'crop_sheet' },
-    storeCampaign: 'crop_free'
+    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'crop_sheet' }
   },
   export: {
     primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'export_qr' },
-    secondary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'export_pdf' },
-    storeCampaign: 'export_free'
+    secondary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'export_pdf' }
   },
   watermark: {
     primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'watermark_qr' },
-    secondary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'watermark_pdf' },
-    storeCampaign: 'watermark_free'
+    secondary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'watermark_pdf' }
   },
   'to-pdf': {
     primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'pdf_pdf' },
-    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'pdf_sheet' },
-    storeCampaign: 'pdf_free'
+    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'pdf_sheet' }
   }
 };
 
@@ -126,7 +119,8 @@ function updateResultCta() {
   primary.textContent = t(next.primary.key);
   secondary.href = sisterHref(next.secondary.href, next.secondary.campaign);
   secondary.textContent = t(next.secondary.key);
-  store.href = gumroadResultHref(next.storeCampaign, content);
+  store.href = gumroadResultHref(content);
+  store.textContent = t('resultCtaStore');
 }
 
 function updateFooterLinks() {
@@ -169,6 +163,7 @@ function applyI18n() {
   renderPdfList();
   updateFooterLinks();
   updateResultCta();
+  document.documentElement.classList.remove('i18n-pending');
 }
 
 function detectInitialTab() {
