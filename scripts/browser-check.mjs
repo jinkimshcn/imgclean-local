@@ -49,6 +49,12 @@ async function main() {
   const after = await page.locator('#convert-after').innerText();
   assert(after !== '—', 'Convert after size missing');
   assert(await page.locator('#convert-after-preview img').count(), 'Convert preview missing');
+  assert(await page.locator('#result-cta').isVisible(), 'Result CTA should appear after convert');
+  assert(await page.locator('#result-cta-primary[href*="pdf-local"]').count(), 'Convert result CTA should point at PDF Local');
+  assert(await page.locator('#tool[tabindex="-1"]').count(), 'Skip target missing tabindex');
+  assert(await page.locator('nav.tool-nav').count(), 'Tool nav landmark missing');
+  assert(await page.locator('#live-polite[aria-live="polite"]').count(), 'Polite live region missing');
+  assert(await page.locator('#live-alert[role="alert"]').count(), 'Alert live region missing');
 
   await page.click('#tab-resize');
   await page.click('#resize-sample');
@@ -106,8 +112,10 @@ async function main() {
 
   await page.goto(`${BASE}/guides/png-jpg-to-webp-local/?`, { waitUntil: 'networkidle' });
   assert((await page.locator('h1').innerText()).includes('Convert PNG and JPG to WebP'), 'Guide h1 missing');
-  assert(await page.locator('a[href="https://jinkimshcn.github.io/pdf-local/"]').count(), 'PDF Local footer missing');
-  assert(await page.locator('a[href="https://jinkimshcn.github.io/qr-local/"]').count(), 'QRLocal footer missing');
+  assert(await page.locator('a[href^="https://jinkimshcn.github.io/pdf-local/"]').count(), 'PDF Local footer missing');
+  assert(await page.locator('a[href^="https://jinkimshcn.github.io/qr-local/"]').count(), 'QRLocal footer missing');
+  assert(await page.locator('a[href^="https://jinkimshcn.github.io/kbeauty-local/"]').count(), 'K-Beauty Local footer missing');
+  assert(await page.locator('a[href*="utm_medium=footer_cta"]').count(), 'Footer Gumroad UTM missing');
 
   await page.goto(`${BASE}/guides/batch-watermark-images-locally/?`, { waitUntil: 'networkidle' });
   assert((await page.locator('h1').innerText()).includes('Batch Watermark Images Locally'), 'Watermark guide h1 missing');

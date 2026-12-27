@@ -1,8 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { GUIDES } from '../src/guides-data.js';
-import { SITE } from '../src/lib/site.js';
+import { CSP, OG_IMAGE, SITE } from '../src/lib/site.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
@@ -42,6 +42,26 @@ describe('homepage SEO, sitemap, and robots', () => {
     assert.match(html, /https:\/\/jinkimshcn\.github\.io\/qr-local\//);
     assert.match(html, /https:\/\/jinkimshcn\.github\.io\/devclean-local\//);
     assert.match(html, /https:\/\/jinkimshcn\.github\.io\/sheetfix-local\//);
+    assert.match(html, /https:\/\/jinkimshcn\.github\.io\/kbeauty-local\//);
+    assert.match(html, /utm_source=imgclean-local/);
+    assert.match(html, /utm_medium=footer_cta/);
+    assert.match(html, /utm_campaign=store_home/);
+    assert.match(html, /id="result-cta"/);
+    assert.match(html, /utm_medium=result_cta/);
+    assert.match(html, /http-equiv="Content-Security-Policy"/);
+    assert.match(html, /connect-src 'none'/);
+    assert.match(html, /img-src 'self' data: blob:/);
+    assert.match(html, new RegExp(CSP.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(html, /<meta name="referrer" content="strict-origin-when-cross-origin" \/>/);
+    assert.match(html, new RegExp(`property="og:image" content="${OG_IMAGE}"`));
+    assert.match(html, new RegExp(`name="twitter:image" content="${OG_IMAGE}"`));
+    assert.match(html, /id="tool" tabindex="-1"/);
+    assert.match(html, /<nav class="tool-nav"/);
+    assert.match(html, /aria-live="polite"/);
+    assert.match(html, /role="alert"/);
+    assert.match(html, /src="\/boot-lang.js"/);
+    assert.equal(existsSync(new URL('../public/boot-lang.js', import.meta.url)), true);
+    assert.equal(existsSync(new URL('../public/og-card.png', import.meta.url)), true);
     assert.match(html, /<meta name="google-site-verification" content="mxK98tR5WlJCBDQMYTrxXlJ8VPRVt_---oWSYVXvLMU" \/>/);
     assert.match(html, /<meta name="robots" content="index,follow" \/>/);
     assert.equal(html.includes('apps.grok.bot'), false);

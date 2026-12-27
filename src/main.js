@@ -19,6 +19,14 @@ import {
   resizeImage,
   stripMetadata
 } from './lib/canvas.js';
+import {
+  PDFLOCAL_HREF,
+  QRLOCAL_HREF,
+  SHEETFIX_HREF,
+  gumroadFooterHref,
+  gumroadResultHref,
+  sisterHref
+} from './lib/site.js';
 
 const MAX_BYTES = 25 * 1024 * 1024;
 const TOOL_TABS = ['convert', 'resize', 'exif', 'crop', 'export', 'watermark', 'to-pdf'];
@@ -39,6 +47,91 @@ const $ = (id) => document.getElementById(id);
 
 function t(key) {
   return STRINGS[state.lang][key] || key;
+}
+
+function announce(message, assertive = false) {
+  const node = $(assertive ? 'live-alert' : 'live-polite');
+  if (!node || !message) return;
+  node.textContent = '';
+  requestAnimationFrame(() => {
+    node.textContent = message;
+  });
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+const RESULT_NEXT = {
+  convert: {
+    primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'convert_pdf' },
+    secondary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'convert_qr' },
+    storeCampaign: 'convert_free'
+  },
+  resize: {
+    primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'resize_qr' },
+    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'resize_sheet' },
+    storeCampaign: 'resize_free'
+  },
+  exif: {
+    primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'exif_pdf' },
+    secondary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'exif_qr' },
+    storeCampaign: 'exif_free'
+  },
+  crop: {
+    primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'crop_qr' },
+    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'crop_sheet' },
+    storeCampaign: 'crop_free'
+  },
+  export: {
+    primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'export_qr' },
+    secondary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'export_pdf' },
+    storeCampaign: 'export_free'
+  },
+  watermark: {
+    primary: { href: QRLOCAL_HREF, key: 'resultCtaQr', campaign: 'watermark_qr' },
+    secondary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'watermark_pdf' },
+    storeCampaign: 'watermark_free'
+  },
+  'to-pdf': {
+    primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'pdf_pdf' },
+    secondary: { href: SHEETFIX_HREF, key: 'resultCtaSheet', campaign: 'pdf_sheet' },
+    storeCampaign: 'pdf_free'
+  }
+};
+
+function hasTabResult(tab = state.tab) {
+  if (tab === 'convert') return state.convert.items.some((item) => item.result);
+  if (tab === 'resize') return Boolean(state.resize.blob);
+  if (tab === 'exif') return Boolean($('exif-status') && !$('exif-status').classList.contains('hidden'));
+  if (tab === 'crop') return Boolean(state.crop.blob);
+  if (tab === 'export') return Boolean(state.export.dataUri);
+  if (tab === 'watermark') return state.watermark.items.some((item) => item.result);
+  if (tab === 'to-pdf') return Boolean(state.pdf.blob);
+  return false;
+}
+
+function updateResultCta() {
+  const box = $('result-cta');
+  if (!box) return;
+  const next = RESULT_NEXT[state.tab];
+  const visible = Boolean(next) && hasTabResult();
+  box.classList.toggle('hidden', !visible);
+  if (!visible) return;
+  const content = state.lang === 'ko' ? 'kr' : 'en';
+  const primary = $('result-cta-primary');
+  const secondary = $('result-cta-secondary');
+  const store = $('result-cta-store');
+  primary.href = sisterHref(next.primary.href, next.primary.campaign);
+  primary.textContent = t(next.primary.key);
+  secondary.href = sisterHref(next.secondary.href, next.secondary.campaign);
+  secondary.textContent = t(next.secondary.key);
+  store.href = gumroadResultHref(next.storeCampaign, content);
+}
+
+function updateFooterLinks() {
+  const gumroad = $('footer-gumroad');
+  if (gumroad) gumroad.href = gumroadFooterHref(state.lang === 'ko' ? 'kr' : 'en');
 }
 
 function setMeta(name, value, attr = 'name') {
@@ -74,6 +167,8 @@ function applyI18n() {
   renderConvertList();
   renderWatermarkList();
   renderPdfList();
+  updateFooterLinks();
+  updateResultCta();
 }
 
 function detectInitialTab() {
@@ -93,11 +188,12 @@ function setTab(name) {
   url.searchParams.set('tab', name);
   url.searchParams.set('lang', state.lang);
   history.replaceState({}, '', url);
+  updateResultCta();
 }
 
 function jumpToTool(tab) {
   setTab(tab);
-  $('tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('tool').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
 }
 
 function showError(id, message) {
@@ -105,6 +201,7 @@ function showError(id, message) {
   if (!node) return;
   node.textContent = message || '';
   node.classList.toggle('hidden', !message);
+  if (message) announce(message, true);
 }
 
 function downloadBlob(blob, filename) {
@@ -264,7 +361,7 @@ async function addConvertFiles(files) {
   if (state.convert.items.length) await processConvertBatch();
 }
 
-async function processConvertBatch() {
+async function processConvertBatch(announceDone = false) {
   showError('convert-error', '');
   const format = $('convert-format').value;
   const quality = Number($('convert-quality').value);
@@ -284,6 +381,8 @@ async function processConvertBatch() {
   }
   renderConvertList();
   updateConvertReadout();
+  updateResultCta();
+  if (announceDone && state.convert.items.some((item) => item.result)) announce(t('done'));
 }
 
 async function downloadConvertZip() {
@@ -354,6 +453,8 @@ async function runResize() {
     const encoded = await resizeImage(state.resize.image, width, height, 'png', 92);
     state.resize.blob = encoded.blob;
     setPreview($('resize-after-preview'), encoded.blob);
+    updateResultCta();
+    announce(t('done'));
   } catch {
     showError('resize-error', t('readError'));
   }
@@ -407,6 +508,8 @@ async function stripExifDownload() {
     downloadBlob(encoded.blob, name.replace('jpeg', 'jpg'));
     $('exif-status').textContent = `${t('done')} · ${after.hasExif ? t('exifPresent') : t('exifAbsent')} · ${formatBytes(encoded.blob.size)}`;
     $('exif-status').classList.remove('hidden');
+    updateResultCta();
+    announce($('exif-status').textContent);
   } catch {
     showError('exif-error', t('readError'));
   }
@@ -444,6 +547,8 @@ async function runCrop() {
     state.crop.blob = encoded.blob;
     setPreview($('crop-after-preview'), encoded.blob);
     $('crop-result-meta').textContent = `${encoded.width}×${encoded.height} · ${formatBytes(encoded.blob.size)}`;
+    updateResultCta();
+    announce(t('done'));
   } catch {
     showError('crop-error', t('readError'));
   }
@@ -490,6 +595,8 @@ async function generateBase64() {
   } else {
     warn.classList.add('hidden');
   }
+  updateResultCta();
+  announce(t('done'));
 }
 
 async function copyText(text) {
@@ -497,9 +604,11 @@ async function copyText(text) {
     await navigator.clipboard.writeText(text);
     $('export-status').textContent = t('copied');
     $('export-status').classList.remove('hidden');
+    announce(t('copied'));
   } catch {
     $('export-status').textContent = t('copyFailed');
     $('export-status').classList.remove('hidden');
+    announce(t('copyFailed'), true);
   }
 }
 
@@ -524,6 +633,7 @@ async function exportFaviconPack() {
       preview.append(img);
     }
     downloadBlob(new Blob([buildZip(files)], { type: 'application/zip' }), 'imgclean-favicon-pack.zip');
+    announce(t('done'));
   } catch {
     showError('export-error', t('readError'));
   }
@@ -618,7 +728,7 @@ async function addWatermarkFiles(files) {
   if (state.watermark.items.length) await processWatermarkBatch();
 }
 
-async function processWatermarkBatch() {
+async function processWatermarkBatch(announceDone = false) {
   showError('watermark-error', '');
   if (!state.watermark.items.length) {
     showError('watermark-error', t('needFile'));
@@ -643,6 +753,8 @@ async function processWatermarkBatch() {
   }
   renderWatermarkList();
   await updateWatermarkPreview();
+  updateResultCta();
+  if (announceDone && state.watermark.items.some((item) => item.result)) announce(t('done'));
 }
 
 async function downloadWatermarkZip() {
@@ -787,6 +899,8 @@ async function buildPdf() {
     state.pdf.blob = blob;
     $('pdf-status').textContent = `${t('done')} · ${state.pdf.items.length} · ${formatBytes(blob.size)}`;
     $('pdf-status').classList.remove('hidden');
+    updateResultCta();
+    announce($('pdf-status').textContent);
   } catch {
     showError('pdf-error', t('readError'));
   }
@@ -826,13 +940,14 @@ function bindUi() {
   $('convert-format').addEventListener('change', liveConvert);
   bindDropzone($('convert-drop'), $('convert-file'), addConvertFiles);
   $('convert-sample').addEventListener('click', async () => addConvertFiles([await sampleFile()]));
-  $('convert-run').addEventListener('click', processConvertBatch);
+  $('convert-run').addEventListener('click', () => processConvertBatch(true));
   $('convert-zip').addEventListener('click', downloadConvertZip);
   $('convert-clear').addEventListener('click', () => {
     state.convert.items = [];
     state.convert.selected = 0;
     renderConvertList();
     updateConvertReadout();
+    updateResultCta();
   });
 
   bindDropzone($('resize-drop'), $('resize-file'), (files) => loadResizeFile(files[0]));
@@ -884,7 +999,7 @@ function bindUi() {
   }
   bindDropzone($('watermark-drop'), $('watermark-file'), addWatermarkFiles);
   $('watermark-sample').addEventListener('click', async () => addWatermarkFiles([await sampleFile()]));
-  $('watermark-run').addEventListener('click', processWatermarkBatch);
+  $('watermark-run').addEventListener('click', () => processWatermarkBatch(true));
   $('watermark-download').addEventListener('click', () => {
     const item = state.watermark.items[state.watermark.selected];
     if (item?.result) downloadBlob(item.result, item.outName);
@@ -895,6 +1010,7 @@ function bindUi() {
     state.watermark.selected = 0;
     renderWatermarkList();
     updateWatermarkPreview();
+    updateResultCta();
   });
 
   bindDropzone($('pdf-drop'), $('pdf-file'), addPdfFiles);
@@ -919,6 +1035,7 @@ function bindUi() {
     $('pdf-status').classList.add('hidden');
     renderPdfList();
     renderPdfPreview();
+    updateResultCta();
   });
 }
 

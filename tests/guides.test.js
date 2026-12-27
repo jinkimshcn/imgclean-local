@@ -59,6 +59,10 @@ describe('static SEO guide pages', () => {
       assert.match(html, /https:\/\/jinkimshcn\.github\.io\/devclean-local\//);
       assert.match(html, /https:\/\/jinkimshcn\.github\.io\/pdf-local\//);
       assert.match(html, /https:\/\/jinkimshcn\.github\.io\/qr-local\//);
+      assert.match(html, /https:\/\/jinkimshcn\.github\.io\/kbeauty-local\//);
+      assert.match(html, /utm_medium=footer_cta/);
+      assert.match(html, /connect-src 'none'/);
+      assert.match(html, /id="guide-main" tabindex="-1"/);
       assert.equal(html.includes('apps.grok.bot'), false);
       assert.match(html, /https:\/\/jinkim6\.gumroad\.com/);
       assert.equal(html.includes(guide.h1), true);

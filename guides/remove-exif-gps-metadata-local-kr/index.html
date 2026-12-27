@@ -2,6 +2,8 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'self';" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>사진 EXIF GPS 메타데이터 로컬 제거 · ImgClean Local</title>
     <meta name="description" content="사진 크기, MIME, 용량, EXIF 여부를 확인하고 Canvas 재인코딩으로 EXIF와 GPS를 지웁니다. 업로드가 없습니다" />
@@ -15,10 +17,14 @@
     <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/remove-exif-gps-metadata-local-kr/" />
     <meta property="og:title" content="사진 EXIF GPS 메타데이터 로컬 제거" />
     <meta property="og:description" content="사진 크기, MIME, 용량, EXIF 여부를 확인하고 Canvas 재인코딩으로 EXIF와 GPS를 지웁니다. 업로드가 없습니다" />
+    <meta property="og:image" content="https://jinkimshcn.github.io/imgclean-local/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ko_KR" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="사진 EXIF GPS 메타데이터 로컬 제거" />
     <meta name="twitter:description" content="사진 크기, MIME, 용량, EXIF 여부를 확인하고 Canvas 재인코딩으로 EXIF와 GPS를 지웁니다. 업로드가 없습니다" />
+    <meta name="twitter:image" content="https://jinkimshcn.github.io/imgclean-local/og-card.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -39,7 +45,7 @@
         </div>
       </div>
     </header>
-    <main class="wrap" id="guide-main">
+    <main class="wrap" id="guide-main" tabindex="-1">
       <article class="landing">
         <p class="landing-kicker">이미지 작업 가이드</p>
         <h1>사진 EXIF GPS 메타데이터 로컬 제거</h1>
@@ -114,7 +120,16 @@
       </article>
     </main>
     <footer class="footer">
-      <div class="wrap">ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다 · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">자매 도구 SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">자매 도구 DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">자매 도구 PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">자매 도구 QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a></div>
+      <div class="wrap">ImgClean Local은 브라우저 전용 이미지 유틸리티입니다. 업로드, 계정, 외부 API가 없습니다
+        <nav class="footer-nav" aria-label="자매 도구">
+          <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">자매 도구 SheetFix Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">자매 도구 DevClean Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">자매 도구 PDF Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">자매 도구 QRLocal</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">자매 도구 K-Beauty Local</a>
+          <a class="footer-link" href="https://jinkim6.gumroad.com/?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=store_home&utm_content=kr" target="_blank" rel="noopener noreferrer">Gumroad 스토어</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>

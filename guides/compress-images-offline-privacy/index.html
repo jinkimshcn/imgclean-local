@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'self';" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Compress Images Offline Without Uploading · ImgClean Local</title>
     <meta name="description" content="Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload" />
@@ -15,10 +17,14 @@
     <meta property="og:url" content="https://jinkimshcn.github.io/imgclean-local/guides/compress-images-offline-privacy/" />
     <meta property="og:title" content="Compress Images Offline Without Uploading" />
     <meta property="og:description" content="Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload" />
+    <meta property="og:image" content="https://jinkimshcn.github.io/imgclean-local/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Compress Images Offline Without Uploading" />
     <meta name="twitter:description" content="Compress JPEG and WebP images offline in the browser with a quality slider, size readout, and zero upload" />
+    <meta name="twitter:image" content="https://jinkimshcn.github.io/imgclean-local/og-card.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -39,7 +45,7 @@
         </div>
       </div>
     </header>
-    <main class="wrap" id="guide-main">
+    <main class="wrap" id="guide-main" tabindex="-1">
       <article class="landing">
         <p class="landing-kicker">Image workflow guide</p>
         <h1>Compress Images Offline Without Uploading</h1>
@@ -114,7 +120,16 @@
       </article>
     </main>
     <footer class="footer">
-      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs · <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a> · <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a> · <a class="footer-link" href="https://jinkim6.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a></div>
+      <div class="wrap">ImgClean Local is a browser-only image utility. No uploads, accounts, or external APIs
+        <nav class="footer-nav" aria-label="Sister tools">
+          <a class="footer-link" href="https://jinkimshcn.github.io/sheetfix-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">Sister utility SheetFix Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/devclean-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">Sister utility DevClean Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/pdf-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">Sister utility PDF Local</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/qr-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">Sister utility QRLocal</a>
+          <a class="footer-link" href="https://jinkimshcn.github.io/kbeauty-local/?utm_source=imgclean-local&utm_medium=sister_cta&utm_campaign=footer" target="_blank" rel="noopener noreferrer">Sister utility K-Beauty Local</a>
+          <a class="footer-link" href="https://jinkim6.gumroad.com/?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=store_home&utm_content=en" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>
