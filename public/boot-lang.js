@@ -35,8 +35,18 @@
     clearFiles: 'Clear list',
     previewBefore: 'Before preview',
     previewAfter: 'After preview',
-    emptyPreview: 'Load an image to see the preview here'
+    emptyPreview: 'Load an image to see the preview here',
+    footerGumroad: '$0+ free starter',
+    resultCtaTitle: 'Next local step',
+    resultCtaLead:
+      'After you download the result, continue in a related local tool or get the $0+ free starter for freelancers and creators who process images locally',
+    resultCtaStore: '$0+ free starter for freelancers and creators who process images locally'
   };
+
+  var EN_RESULT_HREF =
+    'https://jinkim6.gumroad.com/l/2027-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=result_cta&utm_campaign=freelance_starter_free&utm_content=en';
+  var EN_FOOTER_HREF =
+    'https://jinkim6.gumroad.com/l/2027-free-freelance-invoice-expense-starter?utm_source=imgclean-local&utm_medium=footer_cta&utm_campaign=freelance_starter_free&utm_content=en';
 
   function detectLang() {
     var params = new URLSearchParams(window.location.search);
@@ -49,7 +59,20 @@
     return navigator.language && navigator.language.toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
   }
 
-  if (detectLang() !== 'en') return;
+  function reveal() {
+    document.documentElement.classList.remove('i18n-pending');
+  }
+
+  if (!document.body) {
+    if (detectLang() === 'en') document.documentElement.classList.add('i18n-pending');
+    return;
+  }
+
+  if (detectLang() !== 'en') {
+    reveal();
+    return;
+  }
+
   document.documentElement.lang = EN.htmlLang;
   document.title = EN.title;
   document.querySelectorAll('[data-i18n]').forEach(function (node) {
@@ -60,4 +83,9 @@
     var key = node.getAttribute('data-i18n-aria');
     if (EN[key]) node.setAttribute('aria-label', EN[key]);
   });
+  var resultCta = document.getElementById('result-cta-store');
+  if (resultCta) resultCta.href = EN_RESULT_HREF;
+  var footerCta = document.getElementById('footer-gumroad');
+  if (footerCta) footerCta.href = EN_FOOTER_HREF;
+  reveal();
 })();

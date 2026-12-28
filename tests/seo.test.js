@@ -45,9 +45,21 @@ describe('homepage SEO, sitemap, and robots', () => {
     assert.match(html, /https:\/\/jinkimshcn\.github\.io\/kbeauty-local\//);
     assert.match(html, /utm_source=imgclean-local/);
     assert.match(html, /utm_medium=footer_cta/);
-    assert.match(html, /utm_campaign=store_home/);
+    assert.match(html, /utm_campaign=freelance_starter_free/);
     assert.match(html, /id="result-cta"/);
     assert.match(html, /utm_medium=result_cta/);
+    assert.match(
+      html,
+      /https:\/\/jinkim6\.gumroad\.com\/l\/2027-kr-free-freelance-invoice-expense-starter\?utm_source=imgclean-local&amp;utm_medium=result_cta&amp;utm_campaign=freelance_starter_free&amp;utm_content=kr/
+    );
+    assert.match(
+      html,
+      /https:\/\/jinkim6\.gumroad\.com\/l\/2027-kr-free-freelance-invoice-expense-starter\?utm_source=imgclean-local&amp;utm_medium=footer_cta&amp;utm_campaign=freelance_starter_free&amp;utm_content=kr/
+    );
+    assert.equal(html.includes('https://jinkim6.gumroad.com/?'), false);
+    assert.equal(/https:\/\/jinkim6\.gumroad\.com\/(?:["'\s>]|$)/.test(html), false);
+    assert.equal(html.includes('utm_campaign=store_home'), false);
+    assert.match(html, /\$0\+ 무료 스타터/);
     assert.match(html, /http-equiv="Content-Security-Policy"/);
     assert.match(html, /connect-src 'none'/);
     assert.match(html, /img-src 'self' data: blob:/);
@@ -60,6 +72,7 @@ describe('homepage SEO, sitemap, and robots', () => {
     assert.match(html, /aria-live="polite"/);
     assert.match(html, /role="alert"/);
     assert.match(html, /src="\/boot-lang.js"/);
+    assert.match(html, /html\.i18n-pending body/);
     assert.equal(existsSync(new URL('../public/boot-lang.js', import.meta.url)), true);
     assert.equal(existsSync(new URL('../public/og-card.png', import.meta.url)), true);
     assert.match(html, /<meta name="google-site-verification" content="mxK98tR5WlJCBDQMYTrxXlJ8VPRVt_---oWSYVXvLMU" \/>/);

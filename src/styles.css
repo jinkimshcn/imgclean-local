@@ -29,6 +29,8 @@ html, body {
 
 body { min-height: 100vh; }
 
+html.i18n-pending body { visibility: hidden; }
+
 a { color: var(--accent); }
 
 button, input, select, textarea {
