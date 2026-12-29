@@ -22,7 +22,7 @@
     tabPdf: 'Images to PDF / Print Sheet',
     convertLead: 'Convert to WebP, PNG, or JPEG, move the quality slider, and read before/after size plus savings',
     dropTitle: 'Drop images here or choose files',
-    dropHint: 'Paste also works. Files are read only on this device',
+    dropHint: 'Paste also works',
     dropMulti: 'Drop more than one file at a time',
     pickFile: 'Choose files',
     loadSample: 'Try an example',

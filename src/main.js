@@ -62,6 +62,13 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function syncHeaderOffset() {
+  const header = document.querySelector('.topbar');
+  if (!header) return;
+  const height = Math.ceil(header.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--header-h', `${height}px`);
+}
+
 function revealResult(selector) {
   const node = document.querySelector(selector);
   if (!node) return;
@@ -175,6 +182,7 @@ function applyI18n() {
   updateFooterLinks();
   updateResultCta();
   document.documentElement.classList.remove('i18n-pending');
+  syncHeaderOffset();
 }
 
 function detectInitialTab() {
@@ -248,64 +256,87 @@ function makeSampleBlob() {
   canvas.width = 960;
   canvas.height = 540;
   const ctx = canvas.getContext('2d');
-  const sky = ctx.createLinearGradient(0, 0, 0, 300);
-  sky.addColorStop(0, '#4f86b8');
-  sky.addColorStop(0.55, '#8fb4cf');
-  sky.addColorStop(1, '#d5e2ea');
+  const sky = ctx.createLinearGradient(0, 0, 0, 280);
+  sky.addColorStop(0, '#3d6f9c');
+  sky.addColorStop(0.45, '#7aa3c4');
+  sky.addColorStop(1, '#d7c4a4');
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 960, 540);
 
-  ctx.fillStyle = '#6f8f62';
-  ctx.beginPath();
-  ctx.moveTo(0, 310);
-  ctx.bezierCurveTo(180, 250, 320, 360, 500, 300);
-  ctx.bezierCurveTo(680, 240, 800, 330, 960, 280);
-  ctx.lineTo(960, 540);
-  ctx.lineTo(0, 540);
-  ctx.closePath();
-  ctx.fill();
+  const sun = ctx.createRadialGradient(760, 92, 8, 760, 92, 120);
+  sun.addColorStop(0, 'rgba(255, 236, 186, 0.95)');
+  sun.addColorStop(0.35, 'rgba(255, 206, 120, 0.45)');
+  sun.addColorStop(1, 'rgba(255, 206, 120, 0)');
+  ctx.fillStyle = sun;
+  ctx.fillRect(620, 0, 280, 220);
 
-  ctx.fillStyle = '#3f5d45';
-  ctx.beginPath();
-  ctx.moveTo(0, 390);
-  ctx.bezierCurveTo(220, 340, 420, 430, 640, 370);
-  ctx.bezierCurveTo(780, 330, 880, 400, 960, 360);
-  ctx.lineTo(960, 540);
-  ctx.lineTo(0, 540);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = '#c9b48a';
-  ctx.fillRect(0, 470, 960, 70);
-
-  for (let i = 0; i < 18; i += 1) {
-    const x = 40 + i * 52;
-    ctx.fillStyle = i % 2 ? '#2f4a38' : '#355844';
+  ctx.fillStyle = 'rgba(255,255,255,0.28)';
+  for (const cloud of [[90, 70, 70], [210, 58, 54], [430, 86, 80], [560, 64, 48]]) {
     ctx.beginPath();
-    ctx.moveTo(x, 455);
-    ctx.lineTo(x + 16, 390 - (i % 5) * 8);
-    ctx.lineTo(x + 32, 455);
+    ctx.ellipse(cloud[0], cloud[1], cloud[2], cloud[2] * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = '#6d8a58';
+  ctx.beginPath();
+  ctx.moveTo(0, 300);
+  ctx.bezierCurveTo(160, 240, 340, 350, 520, 286);
+  ctx.bezierCurveTo(700, 226, 820, 318, 960, 268);
+  ctx.lineTo(960, 540);
+  ctx.lineTo(0, 540);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#3d5a40';
+  ctx.beginPath();
+  ctx.moveTo(0, 378);
+  ctx.bezierCurveTo(200, 330, 430, 430, 650, 362);
+  ctx.bezierCurveTo(790, 324, 880, 396, 960, 350);
+  ctx.lineTo(960, 540);
+  ctx.lineTo(0, 540);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#b79a68';
+  ctx.beginPath();
+  ctx.moveTo(0, 468);
+  ctx.quadraticCurveTo(240, 448, 480, 472);
+  ctx.quadraticCurveTo(740, 498, 960, 458);
+  ctx.lineTo(960, 540);
+  ctx.lineTo(0, 540);
+  ctx.closePath();
+  ctx.fill();
+
+  for (let i = 0; i < 42; i += 1) {
+    const x = 8 + i * 23;
+    ctx.fillStyle = i % 3 === 0 ? '#2a4332' : i % 3 === 1 ? '#355844' : '#2f4d38';
+    ctx.beginPath();
+    ctx.moveTo(x, 452);
+    ctx.lineTo(x + 9, 392 - (i % 7) * 7);
+    ctx.lineTo(x + 18, 452);
     ctx.closePath();
     ctx.fill();
   }
 
-  const pixels = ctx.getImageData(0, 0, 960, 540);
-  for (let i = 0; i < pixels.data.length; i += 4) {
-    const n = ((i * 13) % 29) - 14;
-    pixels.data[i] = Math.max(0, Math.min(255, pixels.data[i] + n));
-    pixels.data[i + 1] = Math.max(0, Math.min(255, pixels.data[i + 1] + ((i * 7) % 17) - 8));
-    pixels.data[i + 2] = Math.max(0, Math.min(255, pixels.data[i + 2] + ((i * 3) % 13) - 6));
-  }
-  ctx.putImageData(pixels, 0, 0);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.strokeStyle = 'rgba(46, 78, 42, 0.55)';
   ctx.lineWidth = 1;
-  for (let x = 0; x < 960; x += 7) {
+  for (let i = 0; i < 220; i += 1) {
+    const x = (i * 37) % 960;
+    const y = 400 + ((i * 19) % 130);
     ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x + 40, 540);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + ((i % 5) - 2), y - 8 - (i % 6));
     ctx.stroke();
   }
+
+  const pixels = ctx.getImageData(0, 0, 960, 540);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const n = ((i * 17) % 41) - 20;
+    pixels.data[i] = Math.max(0, Math.min(255, pixels.data[i] + n));
+    pixels.data[i + 1] = Math.max(0, Math.min(255, pixels.data[i + 1] + ((i * 11) % 29) - 14));
+    pixels.data[i + 2] = Math.max(0, Math.min(255, pixels.data[i + 2] + ((i * 5) % 23) - 11));
+  }
+  ctx.putImageData(pixels, 0, 0);
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }
 
@@ -1234,6 +1265,8 @@ function init() {
   applyI18n();
   setTab(state.tab);
   bindUi();
+  syncHeaderOffset();
+  window.addEventListener('resize', syncHeaderOffset);
 }
 
 init();

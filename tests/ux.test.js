@@ -49,4 +49,26 @@ describe('first-screen UX copy and structure', () => {
     assert.match(html, /class="btn btn-ghost" id="convert-sample"/);
     assert.match(html, /class="file-btn btn-primary"/);
   });
+
+  it('keeps one privacy badge, short trust chips, and one example action per tool', () => {
+    assert.equal((html.match(/id="privacy-badge"/g) || []).length, 1);
+    assert.equal(html.includes('privacy-hero'), false);
+    assert.equal(html.includes('data-i18n="noNetwork"'), false);
+    assert.equal((html.match(/class="trust-chip"/g) || []).length <= 3, true);
+    assert.equal(html.includes('파일은 이 기기 안에서만 읽습니다'), false);
+    assert.equal(STRINGS.en.dropHint.includes('only on this device'), false);
+    const sampleIds = [...html.matchAll(/id="([a-z]+-sample)"/g)].map((match) => match[1]);
+    assert.deepEqual(sampleIds, [
+      'convert-sample',
+      'resize-sample',
+      'exif-sample',
+      'crop-sample',
+      'export-sample',
+      'watermark-sample',
+      'pdf-sample'
+    ]);
+    assert.equal((html.match(/data-i18n="loadSample"/g) || []).length, 7);
+    assert.match(main, /addConvertFiles\(\[await sampleFile\(\)\]\)/);
+    assert.match(css, /scroll-margin-top:\s*var\(--header-h\)/);
+  });
 });

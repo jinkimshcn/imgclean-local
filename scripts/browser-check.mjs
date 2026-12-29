@@ -50,6 +50,13 @@ async function main() {
   assert(await page.locator('#guide-en').isVisible(), 'English guides should be visible');
   assert((await page.locator('.hero-kicker').count()) === 0, 'Duplicate brand eyebrow should be gone');
   assert((await page.locator('.hero .privacy').count()) === 0, 'Hero should not repeat the privacy badge');
+  assert((await page.locator('#privacy-badge').count()) === 1, 'Privacy badge should appear once');
+  assert((await page.locator('.trust-chip').count()) <= 3, 'At most 3 trust chips');
+  assert((await page.locator('.topbar .badge').count()) === 0, 'Header should keep only the privacy badge');
+  assert((await page.locator('[id$="-sample"]').count()) === 7, 'Each tool keeps one example button');
+  assert((await page.locator('#convert-sample').count()) === 1, 'Convert should have one example entry');
+  const firstHint = await page.locator('#convert-drop [data-i18n="dropHint"]').innerText();
+  assert(!/only on this device|기기 안에서만/.test(firstHint), `Drop hint still repeats local-only copy: ${firstHint}`);
   await assertNoHangul('EN first screen');
 
   await page.click('#convert-sample');
@@ -167,6 +174,32 @@ async function main() {
   assert((sitemapText.match(/<loc>/g) || []).length === 25, 'Sitemap should list 25 URLs');
 
   await page.setViewportSize({ width: 390, height: 844 });
+  for (const lang of ['en', 'ko']) {
+    await page.goto(`${BASE}/?lang=${lang}&tab=convert`, { waitUntil: 'networkidle' });
+    const header = await page.evaluate(() => {
+      const bar = document.querySelector('.topbar');
+      const brand = document.querySelector('.brand').getBoundingClientRect();
+      const badge = document.querySelector('#privacy-badge').getBoundingClientRect();
+      const langBtn = document.querySelector('#lang-toggle').getBoundingClientRect();
+      const tops = [brand.top, langBtn.top, badge.top].sort((a, b) => a - b);
+      let rows = 1;
+      for (let i = 1; i < tops.length; i += 1) {
+        if (tops[i] - tops[i - 1] > 12) rows += 1;
+      }
+      const result = document.querySelector('#convert-result');
+      const margin = Number.parseFloat(getComputedStyle(result).scrollMarginTop);
+      return {
+        height: bar.getBoundingClientRect().height,
+        rows,
+        margin,
+        badgeText: document.querySelector('#privacy-badge').textContent
+      };
+    });
+    assert(header.height <= 80, `${lang} mobile header height ${header.height}`);
+    assert(header.rows <= 2, `${lang} mobile header rows ${header.rows}`);
+    assert(Math.abs(header.margin - header.height) <= 2, `${lang} scroll-margin ${header.margin} vs header ${header.height}`);
+    assert(header.badgeText.includes(lang === 'en' ? '100% Local' : '100% 로컬'), `${lang} privacy badge truncated: ${header.badgeText}`);
+  }
   await page.goto(`${BASE}/?lang=en&tab=convert`, { waitUntil: 'networkidle' });
   const dropBox = await page.locator('#convert-drop').boundingBox();
   assert(dropBox && dropBox.y + 24 < 844, `Mobile drop zone should start on the first screen, y=${dropBox && dropBox.y}`);

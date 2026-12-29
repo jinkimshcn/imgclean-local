@@ -101,7 +101,7 @@ async function measureScenario(browser, viewport, queryLang) {
   assert(response && response.status() === 200, `${viewport.name} ${lang} HTTP ${response && response.status()}`);
   await page.waitForTimeout(150);
   const loadCls = await page.evaluate(() => window.__cls || 0);
-  assert(loadCls < 0.05, `${viewport.name} ${lang} load CLS ${loadCls}`);
+  assert(loadCls <= 0.02, `${viewport.name} ${lang} load CLS ${loadCls}`);
 
   await page.click('#convert-sample');
   await page.waitForSelector('#convert-before-preview img');
@@ -121,7 +121,7 @@ async function measureScenario(browser, viewport, queryLang) {
   assert(state.cookies === '', `${viewport.name} ${lang} cookies: ${state.cookies}`);
   assert(consoleErrors.length === 0, `${viewport.name} ${lang} console errors: ${consoleErrors.join(' | ')}`);
   assert(externalRequests.length === 0, `${viewport.name} ${lang} external requests: ${externalRequests.join(' | ')}`);
-  assert(state.cls < 0.05, `${viewport.name} ${lang} CLS ${state.cls}`);
+  assert(state.cls <= 0.02, `${viewport.name} ${lang} CLS ${state.cls}`);
 
   const other = lang === 'en' ? 'kr' : 'en';
   await page.click('#lang-toggle');
@@ -138,7 +138,7 @@ async function measureScenario(browser, viewport, queryLang) {
   assert(state.footerCopy.includes(URLS[other].footerCopy), `${viewport.name} toggle footer copy: ${state.footerCopy}`);
   assert(consoleErrors.length === 0, `${viewport.name} toggle console errors: ${consoleErrors.join(' | ')}`);
   assert(externalRequests.length === 0, `${viewport.name} toggle external requests: ${externalRequests.join(' | ')}`);
-  assert(state.cls < 0.05, `${viewport.name} ${lang} toggle CLS ${state.cls}`);
+  assert(state.cls <= 0.02, `${viewport.name} ${lang} toggle CLS ${state.cls}`);
 
   const cls = state.cls;
   await context.close();
