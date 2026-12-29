@@ -518,7 +518,7 @@ function renderConvertList() {
     status.textContent = item.status === 'done' ? t('done') : item.status === 'failed' ? t('failed') : t('statusReady');
     const download = document.createElement('button');
     download.type = 'button';
-    download.className = item.result ? 'btn btn-primary' : 'btn';
+    download.className = 'btn';
     download.textContent = t('downloadOne');
     download.disabled = !item.result;
     download.addEventListener('click', () => {

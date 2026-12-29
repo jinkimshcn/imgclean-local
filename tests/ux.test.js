@@ -89,13 +89,14 @@ describe('first-screen UX copy and structure', () => {
     assert.match(css, /@media \(max-width: 640px\) \{[\s\S]*\.zoom-compare \{[\s\S]*grid-template-columns:\s*1fr/);
   });
 
-  it('keeps Choose files primary before a result and Download primary after', () => {
+  it('keeps Choose files primary before a result and one preview Download primary after', () => {
     assert.match(html, /class="file-btn btn-primary"/);
     assert.match(html, /id="convert-download"/);
     assert.equal(html.includes('class="btn btn-primary" id="convert-download"'), false);
     assert.match(html, /class="btn btn-quiet" id="convert-clear"/);
     assert.match(main, /pick\.classList\.toggle\('btn-primary', !hasResult\)/);
-    assert.match(main, /download\.className = item\.result \? 'btn btn-primary' : 'btn'/);
+    assert.match(main, /download\.classList\.toggle\('btn-primary', ready\)/);
+    assert.equal(main.includes("download.className = item.result ? 'btn btn-primary' : 'btn'"), false);
     assert.match(css, /\.btn-quiet:hover/);
   });
 });

@@ -185,16 +185,13 @@ async function main() {
   });
   assert(!resultActions.pickPrimary, 'Choose files should stop being primary after a result');
   assert(resultActions.topPrimary, 'Top Download should be primary after a result');
-  assert(resultActions.rowPrimary, 'Per-file Download should be primary after a result');
+  assert(!resultActions.rowPrimary, 'Per-file Download should stay secondary after a result');
   assert(!resultActions.clearPrimary, 'Clear list should stay secondary');
   assert(!isAccentBorder(resultActions.clearBorder), `Clear list should not use an accent border: ${resultActions.clearBorder}`);
-  for (const row of [
-    await measurePrimaryContrast(page, 'desktop en result download', '#convert-download'),
-    await measurePrimaryContrast(page, 'desktop en row download', '#convert-list .file-row .btn.btn-primary')
-  ]) {
-    contrastRows.push(row);
-    console.log(`contrast ${row.label}: ${row.ratio.toFixed(2)} ${row.color} on ${row.background}`);
-  }
+  assert(resultActions.panelPrimaries.length === 1, `Convert panel should have one primary after a result: ${resultActions.panelPrimaries.join(', ')}`);
+  const downloadContrast = await measurePrimaryContrast(page, 'desktop en result download', '#convert-download');
+  contrastRows.push(downloadContrast);
+  console.log(`contrast ${downloadContrast.label}: ${downloadContrast.ratio.toFixed(2)} ${downloadContrast.color} on ${downloadContrast.background}`);
   const after = await page.locator('#convert-after').innerText();
   assert(after !== '—', 'Convert after size missing');
   assert(await page.locator('#convert-after-preview img').count(), 'Convert preview missing');
