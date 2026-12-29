@@ -62,6 +62,20 @@ async function main() {
   await page.click('#convert-sample');
   await page.waitForSelector('#convert-before-preview img');
   await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');
+  const sampleHasSunGlow = await page.evaluate(async () => {
+    const img = document.querySelector('#convert-before-preview img');
+    if (!img) return true;
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const x = Math.min(760, canvas.width - 1);
+    const y = Math.min(92, canvas.height - 1);
+    const [r, g, b] = ctx.getImageData(x, y, 1, 1).data;
+    return r > 220 && g > 190 && b < 180;
+  });
+  assert(!sampleHasSunGlow, 'Sample sky should not contain a sun glow');
   await assertNoHangul('EN convert example');
   await page.click('#convert-run');
   await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');

@@ -27,6 +27,9 @@ describe('first-screen UX copy and structure', () => {
     assert.match(css, /overflow-x: auto/);
     assert.equal(css.includes('radial-gradient'), false);
     assert.equal(css.includes('sunburst'), false);
+    assert.equal(main.includes('createRadialGradient'), false);
+    assert.equal(main.includes('radial-gradient'), false);
+    assert.equal(html.includes('radial-gradient'), false);
   });
 
   it('wires paste and example auto-run without adding network calls', () => {

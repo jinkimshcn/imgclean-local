@@ -263,13 +263,6 @@ function makeSampleBlob() {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 960, 540);
 
-  const sun = ctx.createRadialGradient(760, 92, 8, 760, 92, 120);
-  sun.addColorStop(0, 'rgba(255, 236, 186, 0.95)');
-  sun.addColorStop(0.35, 'rgba(255, 206, 120, 0.45)');
-  sun.addColorStop(1, 'rgba(255, 206, 120, 0)');
-  ctx.fillStyle = sun;
-  ctx.fillRect(620, 0, 280, 220);
-
   ctx.fillStyle = 'rgba(255,255,255,0.28)';
   for (const cloud of [[90, 70, 70], [210, 58, 54], [430, 86, 80], [560, 64, 48]]) {
     ctx.beginPath();
