@@ -174,11 +174,9 @@
 
     <main class="wrap">
       <section class="hero">
-        <p class="hero-kicker" data-i18n="brand">ImgClean Local</p>
         <h1 data-i18n="heroTitle">사진을 이 기기에서 바로 압축하고 정리합니다</h1>
-        <p data-i18n="tagline">파일을 놓거나 예시를 눌러 보세요. 변환, 압축, 리사이즈, EXIF·GPS 제거를 브라우저에서 처리합니다</p>
+        <p class="hero-sub" data-i18n="tagline">파일을 놓거나 예시를 눌러 보세요. 변환, 압축, 리사이즈, EXIF·GPS 제거를 브라우저에서 처리합니다</p>
         <ul class="trust-row">
-          <li class="privacy" data-i18n="privacyBadge">100% 로컬 — 이미지가 기기 밖으로 나가지 않습니다</li>
           <li class="trust-chip" data-i18n="noSignup">가입 없음</li>
         </ul>
       </section>
@@ -205,7 +203,7 @@
             <span data-i18n="dropMulti">여러 파일을 한 번에 놓을 수 있습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="convert-file" type="file" accept="image/*" multiple hidden /></label>
-              <button class="btn btn-example" id="convert-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="convert-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
           <div class="grid-2" style="margin-top:14px">
@@ -225,28 +223,33 @@
               </div>
             </div>
           </div>
+          <div class="result-panel" id="convert-result">
           <div class="stats" id="convert-stats">
             <div class="stat"><span class="stat-label" data-i18n="beforeSize">변환 전</span><strong id="convert-before">—</strong></div>
             <div class="stat"><span class="stat-label" data-i18n="afterSize">변환 후</span><strong id="convert-after">—</strong></div>
             <div class="stat" id="convert-savings-card"><span class="stat-label" data-i18n="savings">절감률</span><strong id="convert-savings">—</strong></div>
             <div class="stat"><span class="stat-label" data-i18n="filesQueued">대기 파일</span><strong id="convert-count">0</strong></div>
           </div>
-          <div class="toolbar">
-            <button class="btn btn-primary" id="convert-run" type="button" data-i18n="processBatch">일괄 처리</button>
-            <button class="btn" id="convert-zip" type="button" data-i18n="downloadZip">ZIP으로 받기</button>
-            <button class="btn" id="convert-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
-          </div>
           <div class="grid-2">
             <div class="preview-block">
               <h3 data-i18n="previewBefore">원본 미리보기</h3>
-              <div class="preview-frame" id="convert-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="convert-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
             </div>
             <div class="preview-block">
               <h3 data-i18n="previewAfter">결과 미리보기</h3>
-              <div class="preview-frame" id="convert-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="convert-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
+              <div class="toolbar result-actions">
+                <button class="btn btn-primary" id="convert-download" type="button" data-i18n="downloadOne" disabled>받기</button>
+                <button class="btn" id="convert-zip" type="button" data-i18n="downloadZip">ZIP으로 받기</button>
+              </div>
             </div>
           </div>
+          <div class="toolbar">
+            <button class="btn" id="convert-run" type="button" data-i18n="processBatch">일괄 처리</button>
+            <button class="btn" id="convert-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
+          </div>
           <div class="file-list" id="convert-list"></div>
+          </div>
           <p class="error hidden" id="convert-error"></p>
         </section>
 
@@ -258,7 +261,7 @@
             <span data-i18n="dropHint">붙여넣기도 됩니다. 파일은 이 기기 안에서만 읽습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="resize-file" type="file" accept="image/*" hidden /></label>
-              <button class="btn btn-example" id="resize-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="resize-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
           <p class="meta" id="resize-source">—</p>
@@ -277,19 +280,21 @@
           </div>
           <p class="stat-label" data-i18n="presets">프리셋</p>
           <div class="preset-row" id="resize-presets"></div>
-          <div class="toolbar">
-            <button class="btn btn-primary" id="resize-run" type="button" data-i18n="applyResize">리사이즈 적용</button>
-            <button class="btn" id="resize-download" type="button" data-i18n="downloadOne">받기</button>
-          </div>
+          <div class="result-panel" id="resize-result">
           <div class="grid-2">
             <div class="preview-block">
               <h3 data-i18n="previewBefore">원본 미리보기</h3>
-              <div class="preview-frame" id="resize-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="resize-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
             </div>
             <div class="preview-block">
               <h3 data-i18n="previewAfter">결과 미리보기</h3>
-              <div class="preview-frame" id="resize-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="resize-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
+              <div class="toolbar result-actions">
+                <button class="btn" id="resize-run" type="button" data-i18n="applyResize">리사이즈 적용</button>
+                <button class="btn btn-primary" id="resize-download" type="button" data-i18n="downloadOne">받기</button>
+              </div>
             </div>
+          </div>
           </div>
           <p class="error hidden" id="resize-error"></p>
         </section>
@@ -302,22 +307,24 @@
             <span data-i18n="dropHint">붙여넣기도 됩니다. 파일은 이 기기 안에서만 읽습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="exif-file" type="file" accept="image/*" hidden /></label>
-              <button class="btn btn-example" id="exif-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="exif-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
+          <div class="result-panel" id="exif-result">
           <div class="stats">
             <div class="stat"><span class="stat-label" data-i18n="dimensions">크기</span><strong id="exif-dims">—</strong></div>
             <div class="stat"><span class="stat-label" data-i18n="mime">MIME</span><strong id="exif-mime">—</strong></div>
             <div class="stat"><span class="stat-label" data-i18n="fileSize">파일 용량</span><strong id="exif-size">—</strong></div>
             <div class="stat"><span class="stat-label">EXIF / GPS</span><strong id="exif-flags">—</strong></div>
           </div>
-          <div class="toolbar">
+          <div class="preview-block">
+            <h3 data-i18n="previewBefore">원본 미리보기</h3>
+            <div class="preview-frame" id="exif-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
+          </div>
+          <div class="toolbar result-actions">
             <button class="btn" id="exif-inspect" type="button" data-i18n="inspect">정보 확인</button>
             <button class="btn btn-primary" id="exif-strip" type="button" data-i18n="stripExif">메타데이터 제거 후 받기</button>
           </div>
-          <div class="preview-block">
-            <h3 data-i18n="previewBefore">원본 미리보기</h3>
-            <div class="preview-frame" id="exif-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
           </div>
           <p class="ok hidden" id="exif-status"></p>
           <p class="error hidden" id="exif-error"></p>
@@ -331,7 +338,7 @@
             <span data-i18n="dropHint">붙여넣기도 됩니다. 파일은 이 기기 안에서만 읽습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="crop-file" type="file" accept="image/*" hidden /></label>
-              <button class="btn btn-example" id="crop-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="crop-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
           <div class="grid-2" style="margin-top:14px">
@@ -358,19 +365,21 @@
             <label class="check"><input type="radio" name="crop-fill" value="dark" checked /> <span data-i18n="fillDark">어두운 배경</span></label>
             <label class="check"><input type="radio" name="crop-fill" value="light" /> <span data-i18n="fillLight">밝은 배경</span></label>
           </div>
-          <div class="toolbar">
-            <button class="btn btn-primary" id="crop-run" type="button" data-i18n="applyCrop">비율 적용</button>
-            <button class="btn" id="crop-download" type="button" data-i18n="downloadOne">받기</button>
-          </div>
+          <div class="result-panel" id="crop-result">
           <div class="grid-2">
             <div class="preview-block">
               <h3 data-i18n="previewBefore">원본 미리보기</h3>
-              <div class="preview-frame" id="crop-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="crop-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
             </div>
             <div class="preview-block">
               <h3 data-i18n="previewAfter">결과 미리보기</h3>
-              <div class="preview-frame" id="crop-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="crop-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
+              <div class="toolbar result-actions">
+                <button class="btn" id="crop-run" type="button" data-i18n="applyCrop">비율 적용</button>
+                <button class="btn btn-primary" id="crop-download" type="button" data-i18n="downloadOne">받기</button>
+              </div>
             </div>
+          </div>
           </div>
           <p class="meta" id="crop-result-meta">—</p>
           <p class="error hidden" id="crop-error"></p>
@@ -384,28 +393,30 @@
             <span data-i18n="dropHint">붙여넣기도 됩니다. 파일은 이 기기 안에서만 읽습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="export-file" type="file" accept="image/*" hidden /></label>
-              <button class="btn btn-example" id="export-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="export-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
-          <div class="toolbar">
-            <button class="btn btn-primary" id="export-base64" type="button" data-i18n="generateBase64">Base64 만들기</button>
-            <button class="btn" id="export-copy-b64" type="button" data-i18n="copyBase64">Base64 복사</button>
-            <button class="btn" id="export-copy-css" type="button" data-i18n="copyCss">CSS Data URI 복사</button>
-            <button class="btn" id="export-favicon" type="button" data-i18n="exportFavicon">파비콘 팩 받기</button>
-          </div>
+          <div class="result-panel" id="export-result">
           <div class="field">
             <label for="export-b64" data-i18n="base64Output">Base64 / Data URI</label>
             <textarea id="export-b64" readonly></textarea>
+          </div>
+          <div class="toolbar result-actions">
+            <button class="btn" id="export-base64" type="button" data-i18n="generateBase64">Base64 만들기</button>
+            <button class="btn btn-primary" id="export-copy-b64" type="button" data-i18n="copyBase64">Base64 복사</button>
+            <button class="btn" id="export-copy-css" type="button" data-i18n="copyCss">CSS Data URI 복사</button>
+            <button class="btn" id="export-favicon" type="button" data-i18n="exportFavicon">파비콘 팩 받기</button>
           </div>
           <div class="field" style="margin-top:10px">
             <label for="export-css" data-i18n="cssOutput">CSS Data URI</label>
             <textarea id="export-css" readonly></textarea>
           </div>
+          </div>
           <p class="warn hidden" id="export-warn"></p>
           <p class="ok hidden" id="export-status"></p>
           <div class="preview-block" style="margin-top:12px">
             <h3 data-i18n="previewBefore">원본 미리보기</h3>
-            <div class="preview-frame" id="export-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            <div class="preview-frame" id="export-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
           </div>
           <div class="preset-row" id="favicon-preview" style="margin-top:12px"></div>
           <p class="error hidden" id="export-error"></p>
@@ -420,7 +431,7 @@
             <span data-i18n="dropMulti">여러 파일을 한 번에 놓을 수 있습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="watermark-file" type="file" accept="image/*" multiple hidden /></label>
-              <button class="btn btn-example" id="watermark-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="watermark-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
           <div class="grid-2" style="margin-top:14px">
@@ -479,21 +490,23 @@
               </div>
             </div>
           </div>
-          <div class="toolbar">
-            <button class="btn btn-primary" id="watermark-run" type="button" data-i18n="applyWatermark">워터마크 적용</button>
-            <button class="btn" id="watermark-download" type="button" data-i18n="downloadOne">받기</button>
-            <button class="btn" id="watermark-zip" type="button" data-i18n="downloadZip">ZIP으로 받기</button>
-            <button class="btn" id="watermark-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
-          </div>
+          <div class="result-panel" id="watermark-result">
           <div class="grid-2">
             <div class="preview-block">
               <h3 data-i18n="previewBefore">원본 미리보기</h3>
-              <div class="preview-frame" id="watermark-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="watermark-before-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
             </div>
             <div class="preview-block">
               <h3 data-i18n="previewAfter">결과 미리보기</h3>
-              <div class="preview-frame" id="watermark-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+              <div class="preview-frame" id="watermark-after-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
+              <div class="toolbar result-actions">
+                <button class="btn" id="watermark-run" type="button" data-i18n="applyWatermark">워터마크 적용</button>
+                <button class="btn btn-primary" id="watermark-download" type="button" data-i18n="downloadOne">받기</button>
+                <button class="btn" id="watermark-zip" type="button" data-i18n="downloadZip">ZIP으로 받기</button>
+                <button class="btn" id="watermark-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
+              </div>
             </div>
+          </div>
           </div>
           <div class="file-list" id="watermark-list"></div>
           <p class="error hidden" id="watermark-error"></p>
@@ -508,7 +521,7 @@
             <span data-i18n="dropMulti">여러 파일을 한 번에 놓을 수 있습니다</span>
             <div class="row">
               <label class="file-btn btn-primary"><span data-i18n="pickFile">파일 선택</span><input id="pdf-file" type="file" accept="image/*" multiple hidden /></label>
-              <button class="btn btn-example" id="pdf-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
+              <button class="btn btn-ghost" id="pdf-sample" type="button" data-i18n="loadSample">예시로 바로 해보기</button>
             </div>
           </div>
           <div class="grid-2" style="margin-top:14px">
@@ -529,14 +542,16 @@
           <div class="stats">
             <div class="stat"><span class="stat-label" data-i18n="pdfPages">페이지</span><strong id="pdf-count">0</strong></div>
           </div>
-          <div class="toolbar">
-            <button class="btn btn-primary" id="pdf-run" type="button" data-i18n="buildPdf">PDF 만들기</button>
-            <button class="btn" id="pdf-download" type="button" data-i18n="downloadPdf">PDF 받기</button>
-            <button class="btn" id="pdf-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
-          </div>
+          <div class="result-panel" id="pdf-result">
           <div class="preview-block">
             <h3 data-i18n="previewAfter">결과 미리보기</h3>
-            <div class="preview-frame" id="pdf-preview"><span class="empty" data-i18n="emptyPreview">이미지를 불러오면 여기에 미리보기가 나타납니다</span></div>
+            <div class="preview-frame" id="pdf-preview"><span class="empty" data-i18n="emptyPreview">이미지를 놓거나 예시를 누르면 미리보기가 여기에 나타납니다</span></div>
+          </div>
+          <div class="toolbar result-actions">
+            <button class="btn" id="pdf-run" type="button" data-i18n="buildPdf">PDF 만들기</button>
+            <button class="btn btn-primary" id="pdf-download" type="button" data-i18n="downloadPdf">PDF 받기</button>
+            <button class="btn" id="pdf-clear" type="button" data-i18n="clearFiles">목록 비우기</button>
+          </div>
           </div>
           <div class="file-list" id="pdf-list"></div>
           <p class="ok hidden" id="pdf-status"></p>

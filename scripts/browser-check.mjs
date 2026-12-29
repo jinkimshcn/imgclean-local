@@ -36,16 +36,26 @@ async function main() {
     consoleErrors.push(error.message);
   });
 
+  const hangul = /[\uAC00-\uD7A3\u3131-\u318E]/;
+  async function assertNoHangul(label) {
+    const text = await page.locator('body').innerText();
+    assert(!hangul.test(text), `${label} visible text contains Hangul: ${text.match(hangul)?.[0] || ''}`);
+  }
+
   await page.goto(`${BASE}/?lang=en&tab=convert`, { waitUntil: 'networkidle' });
   const badge = await page.locator('#privacy-badge').innerText();
   assert(badge.includes('100% Local — Images Never Leave Your Device'), `English privacy badge missing: ${badge}`);
   assert((await page.locator('h1').innerText()) === 'Compress and clean photos on this device', 'Benefit headline missing');
   assert((await page.locator('#convert-sample').innerText()) === 'Try an example', 'Example button copy missing');
   assert(await page.locator('#guide-en').isVisible(), 'English guides should be visible');
+  assert((await page.locator('.hero-kicker').count()) === 0, 'Duplicate brand eyebrow should be gone');
+  assert((await page.locator('.hero .privacy').count()) === 0, 'Hero should not repeat the privacy badge');
+  await assertNoHangul('EN first screen');
 
   await page.click('#convert-sample');
   await page.waitForSelector('#convert-before-preview img');
   await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');
+  await assertNoHangul('EN convert example');
   await page.click('#convert-run');
   await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');
   const after = await page.locator('#convert-after').innerText();
@@ -75,6 +85,7 @@ async function main() {
   await page.click('#tab-resize');
   await page.click('#resize-sample');
   await page.waitForSelector('#resize-after-preview img');
+  await assertNoHangul('EN resize example');
   await page.click('[data-preset="og"]');
   await page.click('#resize-run');
   await page.waitForSelector('#resize-after-preview img');
@@ -84,6 +95,9 @@ async function main() {
   await page.waitForFunction(() => document.querySelector('#exif-dims')?.textContent.includes('×'));
   const dims = await page.locator('#exif-dims').innerText();
   assert(dims.includes('960×540'), `Unexpected sample dimensions: ${dims}`);
+  const flags = await page.locator('#exif-flags').innerText();
+  assert(flags.includes('GPS present'), `EXIF sample should include GPS: ${flags}`);
+  await assertNoHangul('EN exif example');
 
   await page.click('#tab-crop');
   await page.click('#crop-sample');
@@ -93,6 +107,7 @@ async function main() {
   await page.waitForFunction(() => document.querySelector('#crop-result-meta')?.textContent.includes('540×540'));
   const cropMeta = await page.locator('#crop-result-meta').innerText();
   assert(cropMeta.includes('540×540'), `Crop result was not square: ${cropMeta}`);
+  await assertNoHangul('EN crop example');
 
   await page.click('#tab-export');
   await page.click('#export-sample');
@@ -101,6 +116,7 @@ async function main() {
   await page.waitForFunction(() => document.querySelector('#export-b64')?.value.startsWith('data:'));
   const dataUri = await page.locator('#export-b64').inputValue();
   assert(dataUri.startsWith('data:image/png;base64,'), `Base64 Data URI missing: ${dataUri.slice(0, 40)}`);
+  await assertNoHangul('EN export example');
 
   await page.click('#tab-watermark');
   await page.click('#watermark-sample');
@@ -110,6 +126,7 @@ async function main() {
   await page.click('#watermark-run');
   await page.waitForSelector('#watermark-after-preview img');
   assert(await page.locator('#watermark-list .file-row').count(), 'Watermark list missing');
+  await assertNoHangul('EN watermark example');
 
   await page.click('#tab-to-pdf');
   await page.click('#pdf-sample');
@@ -120,6 +137,7 @@ async function main() {
   await page.waitForFunction(() => !document.querySelector('#pdf-status')?.classList.contains('hidden'));
   const pdfStatus = await page.locator('#pdf-status').innerText();
   assert(pdfStatus.includes('Done') || pdfStatus.includes('완료'), `PDF status missing: ${pdfStatus}`);
+  await assertNoHangul('EN pdf example');
 
   await page.click('#lang-toggle');
   const koBadge = await page.locator('#privacy-badge').innerText();

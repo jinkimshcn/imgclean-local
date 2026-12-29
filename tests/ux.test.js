@@ -32,8 +32,21 @@ describe('first-screen UX copy and structure', () => {
   it('wires paste and example auto-run without adding network calls', () => {
     assert.match(main, /addEventListener\('paste'/);
     assert.match(main, /sampleExifFile/);
-    assert.match(main, /revealResult\('#convert-stats'\)/);
+    assert.match(main, /revealResult\('#convert-result'\)/);
+    assert.match(main, /scrollIntoView/);
     assert.equal(main.includes('fetch('), false);
     assert.equal(html.includes('connect-src \'none\''), true);
+  });
+
+  it('keeps English UI strings free of Hangul and Korean copy on keep-all wrapping', () => {
+    const hangul = /[\uAC00-\uD7A3\u3131-\u318E]/;
+    for (const [key, value] of Object.entries(STRINGS.en)) {
+      assert.equal(hangul.test(value), false, key);
+    }
+    assert.equal(html.includes('hero-kicker'), false);
+    assert.equal(html.includes('privacy-hero'), false);
+    assert.match(css, /word-break:\s*keep-all/);
+    assert.match(html, /class="btn btn-ghost" id="convert-sample"/);
+    assert.match(html, /class="file-btn btn-primary"/);
   });
 });

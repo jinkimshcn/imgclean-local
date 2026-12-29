@@ -65,9 +65,10 @@ function prefersReducedMotion() {
 function revealResult(selector) {
   const node = document.querySelector(selector);
   if (!node) return;
+  const mobile = window.matchMedia('(max-width: 640px)').matches;
   node.scrollIntoView({
     behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'nearest',
+    block: mobile ? 'start' : 'nearest',
     inline: 'nearest'
   });
 }
@@ -247,15 +248,64 @@ function makeSampleBlob() {
   canvas.width = 960;
   canvas.height = 540;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#173154';
+  const sky = ctx.createLinearGradient(0, 0, 0, 300);
+  sky.addColorStop(0, '#4f86b8');
+  sky.addColorStop(0.55, '#8fb4cf');
+  sky.addColorStop(1, '#d5e2ea');
+  ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 960, 540);
-  ctx.fillStyle = '#7eb6ff';
-  ctx.fillRect(48, 48, 864, 444);
-  ctx.fillStyle = '#0b0d11';
-  ctx.font = '48px sans-serif';
-  ctx.fillText('ImgClean Local', 80, 280);
-  ctx.fillStyle = '#9ad7b0';
-  ctx.fillRect(80, 320, 240, 16);
+
+  ctx.fillStyle = '#6f8f62';
+  ctx.beginPath();
+  ctx.moveTo(0, 310);
+  ctx.bezierCurveTo(180, 250, 320, 360, 500, 300);
+  ctx.bezierCurveTo(680, 240, 800, 330, 960, 280);
+  ctx.lineTo(960, 540);
+  ctx.lineTo(0, 540);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#3f5d45';
+  ctx.beginPath();
+  ctx.moveTo(0, 390);
+  ctx.bezierCurveTo(220, 340, 420, 430, 640, 370);
+  ctx.bezierCurveTo(780, 330, 880, 400, 960, 360);
+  ctx.lineTo(960, 540);
+  ctx.lineTo(0, 540);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#c9b48a';
+  ctx.fillRect(0, 470, 960, 70);
+
+  for (let i = 0; i < 18; i += 1) {
+    const x = 40 + i * 52;
+    ctx.fillStyle = i % 2 ? '#2f4a38' : '#355844';
+    ctx.beginPath();
+    ctx.moveTo(x, 455);
+    ctx.lineTo(x + 16, 390 - (i % 5) * 8);
+    ctx.lineTo(x + 32, 455);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  const pixels = ctx.getImageData(0, 0, 960, 540);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const n = ((i * 13) % 29) - 14;
+    pixels.data[i] = Math.max(0, Math.min(255, pixels.data[i] + n));
+    pixels.data[i + 1] = Math.max(0, Math.min(255, pixels.data[i + 1] + ((i * 7) % 17) - 8));
+    pixels.data[i + 2] = Math.max(0, Math.min(255, pixels.data[i + 2] + ((i * 3) % 13) - 6));
+  }
+  ctx.putImageData(pixels, 0, 0);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < 960; x += 7) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + 40, 540);
+    ctx.stroke();
+  }
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }
 
@@ -435,6 +485,7 @@ function updateConvertReadout() {
     $('convert-after').textContent = '—';
     $('convert-savings').textContent = '—';
     $('convert-savings-card')?.classList.remove('is-ready');
+    if ($('convert-download')) $('convert-download').disabled = true;
     setPreview($('convert-before-preview'));
     setPreview($('convert-after-preview'));
     return;
@@ -443,6 +494,7 @@ function updateConvertReadout() {
   $('convert-after').textContent = item.result ? formatBytes(item.result.size) : '—';
   $('convert-savings').textContent = item.result ? formatSavings(item.file.size, item.result.size) : '—';
   $('convert-savings-card')?.classList.toggle('is-ready', Boolean(item.result));
+  if ($('convert-download')) $('convert-download').disabled = !item.result;
   setPreview($('convert-before-preview'), item.file);
   setPreview($('convert-after-preview'), item.result);
 }
@@ -461,7 +513,7 @@ async function addConvertFiles(files) {
   updateConvertReadout();
   if (state.convert.items.length) {
     await processConvertBatch();
-    revealResult('#convert-stats');
+    revealResult('#convert-result');
   }
 }
 
@@ -1045,6 +1097,10 @@ function bindUi() {
   bindDropzone($('convert-drop'), $('convert-file'), addConvertFiles);
   $('convert-sample').addEventListener('click', async () => addConvertFiles([await sampleFile()]));
   $('convert-run').addEventListener('click', () => processConvertBatch(true));
+  $('convert-download').addEventListener('click', () => {
+    const item = state.convert.items[state.convert.selected];
+    if (item?.result) downloadBlob(item.result, item.outName);
+  });
   $('convert-zip').addEventListener('click', downloadConvertZip);
   $('convert-clear').addEventListener('click', () => {
     state.convert.items = [];
@@ -1058,7 +1114,7 @@ function bindUi() {
   $('resize-sample').addEventListener('click', async () => {
     await loadResizeFile(await sampleFile());
     await runResize();
-    revealResult('#resize-after-preview');
+    revealResult('#resize-result');
   });
   $('resize-width').addEventListener('change', () => syncResize('width'));
   $('resize-height').addEventListener('change', () => syncResize('height'));
@@ -1070,7 +1126,7 @@ function bindUi() {
   bindDropzone($('exif-drop'), $('exif-file'), (files) => loadExifFile(files[0]));
   $('exif-sample').addEventListener('click', async () => {
     await loadExifFile(await sampleExifFile());
-    revealResult('#exif-flags');
+    revealResult('#exif-result');
   });
   $('exif-inspect').addEventListener('click', () => {
     if (!state.exif.info) showError('exif-error', t('needFile'));
@@ -1082,7 +1138,7 @@ function bindUi() {
   $('crop-sample').addEventListener('click', async () => {
     await loadCropFile(await sampleFile());
     await runCrop();
-    revealResult('#crop-after-preview');
+    revealResult('#crop-result');
   });
   $('crop-run').addEventListener('click', runCrop);
   $('crop-download').addEventListener('click', () => {
@@ -1093,7 +1149,7 @@ function bindUi() {
   $('export-sample').addEventListener('click', async () => {
     await loadExportFile(await sampleFile());
     await generateBase64();
-    revealResult('#export-b64');
+    revealResult('#export-result');
   });
   $('export-base64').addEventListener('click', generateBase64);
   $('export-copy-b64').addEventListener('click', () => copyText($('export-b64').value));
@@ -1119,7 +1175,7 @@ function bindUi() {
   bindDropzone($('watermark-drop'), $('watermark-file'), addWatermarkFiles);
   $('watermark-sample').addEventListener('click', async () => {
     await addWatermarkFiles([await sampleFile()]);
-    revealResult('#watermark-after-preview');
+    revealResult('#watermark-result');
   });
   $('watermark-run').addEventListener('click', () => processWatermarkBatch(true));
   $('watermark-download').addEventListener('click', () => {
@@ -1139,7 +1195,7 @@ function bindUi() {
   $('pdf-sample').addEventListener('click', async () => {
     await addPdfFiles([await sampleFile()]);
     await buildPdf();
-    revealResult('#pdf-status');
+    revealResult('#pdf-result');
   });
   $('pdf-page').addEventListener('change', () => {
     state.pdf.blob = null;
