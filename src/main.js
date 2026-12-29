@@ -518,7 +518,7 @@ function renderConvertList() {
     status.textContent = item.status === 'done' ? t('done') : item.status === 'failed' ? t('failed') : t('statusReady');
     const download = document.createElement('button');
     download.type = 'button';
-    download.className = 'btn';
+    download.className = item.result ? 'btn btn-primary' : 'btn';
     download.textContent = t('downloadOne');
     download.disabled = !item.result;
     download.addEventListener('click', () => {
@@ -532,6 +532,7 @@ function renderConvertList() {
     });
     list.append(row);
   });
+  syncConvertActions();
 }
 
 function clearZoomCanvas(canvas) {
@@ -572,6 +573,23 @@ async function updateConvertZoom(item) {
   await drawZoomCrop(afterCanvas, item.result);
 }
 
+function convertHasResult() {
+  return state.convert.items.some((item) => item.result);
+}
+
+function syncConvertActions() {
+  const hasResult = convertHasResult();
+  const pick = document.querySelector('#convert-drop .file-btn');
+  if (pick) pick.classList.toggle('btn-primary', !hasResult);
+  const item = state.convert.items[state.convert.selected];
+  const download = $('convert-download');
+  if (download) {
+    const ready = Boolean(item?.result);
+    download.disabled = !ready;
+    download.classList.toggle('btn-primary', ready);
+  }
+}
+
 async function updateConvertReadout() {
   const item = state.convert.items[state.convert.selected];
   if (!item) {
@@ -579,7 +597,7 @@ async function updateConvertReadout() {
     $('convert-after').textContent = '—';
     $('convert-savings').textContent = '—';
     $('convert-savings-card')?.classList.remove('is-ready');
-    if ($('convert-download')) $('convert-download').disabled = true;
+    syncConvertActions();
     setPreview($('convert-before-preview'));
     setPreview($('convert-after-preview'));
     await updateConvertZoom(null);
@@ -589,7 +607,7 @@ async function updateConvertReadout() {
   $('convert-after').textContent = item.result ? formatBytes(item.result.size) : '—';
   $('convert-savings').textContent = item.result ? formatSavings(item.file.size, item.result.size) : '—';
   $('convert-savings-card')?.classList.toggle('is-ready', Boolean(item.result));
-  if ($('convert-download')) $('convert-download').disabled = !item.result;
+  syncConvertActions();
   setPreview($('convert-before-preview'), item.file);
   setPreview($('convert-after-preview'), item.result);
   await updateConvertZoom(item);

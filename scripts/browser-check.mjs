@@ -56,9 +56,9 @@ async function assertNoHorizontalOverflow(page, label) {
   return metrics;
 }
 
-async function measurePrimaryContrast(page, label) {
-  const sample = await page.evaluate(() => {
-    const button = document.querySelector('#convert-drop .file-btn.btn-primary');
+async function measurePrimaryContrast(page, label, selector = '#convert-drop .file-btn.btn-primary') {
+  const sample = await page.evaluate((sel) => {
+    const button = document.querySelector(sel);
     const text = button.querySelector('span') || button;
     const textStyle = getComputedStyle(text);
     const buttonStyle = getComputedStyle(button);
@@ -66,10 +66,15 @@ async function measurePrimaryContrast(page, label) {
       color: textStyle.color,
       background: buttonStyle.backgroundColor
     };
-  });
+  }, selector);
   const ratio = contrastRatio(parseRgb(sample.color), parseRgb(sample.background));
   assert(ratio >= 4.5, `${label} primary contrast ${ratio.toFixed(2)} (${sample.color} on ${sample.background})`);
   return { label, ratio, color: sample.color, background: sample.background };
+}
+
+function isAccentBorder(color) {
+  const [r, g, b] = parseRgb(color);
+  return (r === 126 && g === 182 && b === 255) || (r === 156 && g === 198 && b === 255);
 }
 
 async function main() {
@@ -139,6 +144,9 @@ async function main() {
   assert((await page.locator('#convert-sample').count()) === 1, 'Convert should have one example entry');
   const firstHint = await page.locator('#convert-drop [data-i18n="dropHint"]').innerText();
   assert(!/only on this device|기기 안에서만/.test(firstHint), `Drop hint still repeats local-only copy: ${firstHint}`);
+  assert(await page.locator('#convert-drop .file-btn.btn-primary').count(), 'Choose files should be primary before a result');
+  assert((await page.locator('#convert-download.btn-primary').count()) === 0, 'Download should stay secondary before a result');
+  assert((await page.locator('#panel-convert .btn-primary, #panel-convert .file-btn.btn-primary').count()) === 1, 'First screen convert panel should have one primary');
   await assertNoHangul('EN first screen');
 
   await page.click('#convert-sample');
@@ -161,6 +169,32 @@ async function main() {
   await assertNoHangul('EN convert example');
   await page.click('#convert-run');
   await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');
+  const resultActions = await page.evaluate(() => {
+    const pick = document.querySelector('#convert-drop .file-btn');
+    const topDownload = document.querySelector('#convert-download');
+    const rowDownload = document.querySelector('#convert-list .file-row .btn');
+    const clear = document.querySelector('#convert-clear');
+    return {
+      pickPrimary: pick.classList.contains('btn-primary'),
+      topPrimary: topDownload.classList.contains('btn-primary'),
+      rowPrimary: rowDownload.classList.contains('btn-primary'),
+      clearPrimary: clear.classList.contains('btn-primary'),
+      clearBorder: getComputedStyle(clear).borderColor,
+      panelPrimaries: [...document.querySelectorAll('#panel-convert .btn-primary, #panel-convert .file-btn.btn-primary')].map((node) => node.id || node.className)
+    };
+  });
+  assert(!resultActions.pickPrimary, 'Choose files should stop being primary after a result');
+  assert(resultActions.topPrimary, 'Top Download should be primary after a result');
+  assert(resultActions.rowPrimary, 'Per-file Download should be primary after a result');
+  assert(!resultActions.clearPrimary, 'Clear list should stay secondary');
+  assert(!isAccentBorder(resultActions.clearBorder), `Clear list should not use an accent border: ${resultActions.clearBorder}`);
+  for (const row of [
+    await measurePrimaryContrast(page, 'desktop en result download', '#convert-download'),
+    await measurePrimaryContrast(page, 'desktop en row download', '#convert-list .file-row .btn.btn-primary')
+  ]) {
+    contrastRows.push(row);
+    console.log(`contrast ${row.label}: ${row.ratio.toFixed(2)} ${row.color} on ${row.background}`);
+  }
   const after = await page.locator('#convert-after').innerText();
   assert(after !== '—', 'Convert after size missing');
   assert(await page.locator('#convert-after-preview img').count(), 'Convert preview missing');

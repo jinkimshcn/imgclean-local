@@ -144,6 +144,12 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
+.file-btn span,
+.dropzone .file-btn span {
+  color: inherit;
+  font-size: inherit;
+}
+
 .lang-btn:hover, .btn:hover, .tab:hover, .file-btn:hover {
   border-color: var(--accent);
 }
@@ -184,6 +190,14 @@ button, input, select, textarea {
 .btn-ghost {
   background: transparent;
   border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.btn-quiet,
+.btn-quiet:hover,
+.btn-quiet:focus-visible {
+  background: transparent;
+  border-color: var(--line);
   color: var(--text);
 }
 
