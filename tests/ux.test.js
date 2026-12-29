@@ -1,0 +1,39 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { STRINGS } from '../src/i18n.js';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const boot = readFileSync(new URL('../public/boot-lang.js', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+
+describe('first-screen UX copy and structure', () => {
+  it('uses a benefit headline and a try-example action in both languages', () => {
+    assert.equal(STRINGS.en.heroTitle, 'Compress and clean photos on this device');
+    assert.equal(STRINGS.ko.heroTitle, '사진을 이 기기에서 바로 압축하고 정리합니다');
+    assert.equal(STRINGS.en.loadSample, 'Try an example');
+    assert.equal(STRINGS.ko.loadSample, '예시로 바로 해보기');
+    assert.match(html, /data-i18n="heroTitle"/);
+    assert.match(html, /id="convert-sample"/);
+    assert.match(html, /예시로 바로 해보기/);
+    assert.match(boot, /Try an example/);
+    assert.match(boot, /Compress and clean photos on this device/);
+  });
+
+  it('keeps the drop zone keyboard reachable and tabs on a single scrolling row', () => {
+    assert.match(html, /id="convert-drop" tabindex="0"/);
+    assert.match(css, /\.tabs \{[\s\S]*flex-wrap: nowrap/);
+    assert.match(css, /overflow-x: auto/);
+    assert.equal(css.includes('radial-gradient'), false);
+    assert.equal(css.includes('sunburst'), false);
+  });
+
+  it('wires paste and example auto-run without adding network calls', () => {
+    assert.match(main, /addEventListener\('paste'/);
+    assert.match(main, /sampleExifFile/);
+    assert.match(main, /revealResult\('#convert-stats'\)/);
+    assert.equal(main.includes('fetch('), false);
+    assert.equal(html.includes('connect-src \'none\''), true);
+  });
+});

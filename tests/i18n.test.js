@@ -4,7 +4,10 @@ import { I18N_KEYS, STRINGS } from '../src/i18n.js';
 
 const HEADING_KEYS = [
   'brand',
+  'heroTitle',
   'privacyBadge',
+  'noSignup',
+  'loadSample',
   'tabConvert',
   'tabResize',
   'tabExif',

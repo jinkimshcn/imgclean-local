@@ -28,7 +28,7 @@ Twenty-four static SEO pages live under `guides/<slug>/index.html` (12 English +
 
 ## Privacy
 
-Processing uses HTML5 Canvas and browser APIs only. There is no backend, no upload, and no external API.
+Processing uses HTML5 Canvas and browser APIs only. There is no backend, no upload, and no external API. Drop a file, paste an image, or use **Try an example** to see a local result immediately.
 
 ## Local development
 

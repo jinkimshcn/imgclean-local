@@ -62,6 +62,16 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function revealResult(selector) {
+  const node = document.querySelector(selector);
+  if (!node) return;
+  node.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'nearest',
+    inline: 'nearest'
+  });
+}
+
 const RESULT_NEXT = {
   convert: {
     primary: { href: PDFLOCAL_HREF, key: 'resultCtaPdf', campaign: 'convert_pdf' },
@@ -179,6 +189,7 @@ function setTab(name) {
     $(`tab-${tab}`).setAttribute('aria-selected', selected ? 'true' : 'false');
     $(`panel-${tab}`).classList.toggle('active', selected);
   }
+  $(`tab-${name}`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const url = new URL(window.location.href);
   url.searchParams.set('tab', name);
   url.searchParams.set('lang', state.lang);
@@ -253,6 +264,10 @@ async function sampleFile(name = 'imgclean-sample.png') {
   return new File([blob], name, { type: 'image/png' });
 }
 
+function imageFilesFromList(fileList) {
+  return [...(fileList || [])].filter((file) => file.type.startsWith('image/') || !file.type);
+}
+
 function bindDropzone(zone, input, onFiles) {
   zone.addEventListener('dragover', (event) => {
     event.preventDefault();
@@ -262,14 +277,103 @@ function bindDropzone(zone, input, onFiles) {
   zone.addEventListener('drop', async (event) => {
     event.preventDefault();
     zone.classList.remove('drag');
-    const files = [...(event.dataTransfer.files || [])].filter((file) => file.type.startsWith('image/') || !file.type);
+    const files = imageFilesFromList(event.dataTransfer.files);
     if (files.length) await onFiles(files);
+  });
+  zone.addEventListener('click', (event) => {
+    if (event.target.closest('button, a, label, input, select, textarea')) return;
+    input.click();
+  });
+  zone.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (event.target !== zone) return;
+    event.preventDefault();
+    input.click();
   });
   input.addEventListener('change', async () => {
     const files = [...(input.files || [])];
     if (files.length) await onFiles(files);
     input.value = '';
   });
+}
+
+function u16be(n) {
+  return [(n >> 8) & 255, n & 255];
+}
+function u16le(n) {
+  return [n & 255, (n >> 8) & 255];
+}
+function u32le(n) {
+  return [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >> 24) & 255];
+}
+
+function buildSampleExifTiff() {
+  const count = 2;
+  const ifdSize = 2 + count * 12 + 4;
+  const makeOffset = 8 + ifdSize;
+  const make = [0x49, 0x6d, 0x67, 0x00];
+  const gpsIfdOffset = makeOffset + make.length;
+  const bytes = [0x49, 0x49, 42, 0, ...u32le(8), ...u16le(count)];
+  bytes.push(...u16le(0x010f), ...u16le(2), ...u32le(4), ...u32le(makeOffset));
+  bytes.push(...u16le(0x8825), ...u16le(4), ...u32le(1), ...u32le(gpsIfdOffset));
+  bytes.push(...u32le(0));
+  bytes.push(...make);
+  bytes.push(...u16le(1));
+  bytes.push(...u16le(0x0001), ...u16le(2), ...u32le(2), 0x4e, 0x00, 0x00, 0x00);
+  bytes.push(...u32le(0));
+  return Uint8Array.from(bytes);
+}
+
+function insertJpegExif(jpeg) {
+  if (jpeg.length < 2 || jpeg[0] !== 0xff || jpeg[1] !== 0xd8) return jpeg;
+  const tiff = buildSampleExifTiff();
+  const payload = [0x45, 0x78, 0x69, 0x66, 0x00, 0x00, ...tiff];
+  const app1 = Uint8Array.from([0xff, 0xe1, ...u16be(payload.length + 2), ...payload]);
+  const out = new Uint8Array(jpeg.length + app1.length);
+  out.set(jpeg.subarray(0, 2), 0);
+  out.set(app1, 2);
+  out.set(jpeg.subarray(2), 2 + app1.length);
+  return out;
+}
+
+async function sampleExifFile() {
+  const png = await makeSampleBlob();
+  const image = await loadImageFromBlob(png);
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 540;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 960, 540);
+  ctx.drawImage(image, 0, 0);
+  const jpegBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+  const jpeg = insertJpegExif(new Uint8Array(await jpegBlob.arrayBuffer()));
+  return new File([jpeg], 'imgclean-sample.jpg', { type: 'image/jpeg' });
+}
+
+async function filesFromClipboard(clipboardData) {
+  const files = imageFilesFromList(clipboardData?.files);
+  if (files.length) return files;
+  const items = [...(clipboardData?.items || [])];
+  const pasted = [];
+  for (const item of items) {
+    if (item.kind === 'file' && item.type.startsWith('image/')) {
+      const file = item.getAsFile();
+      if (file) pasted.push(file);
+    }
+  }
+  return pasted;
+}
+
+async function routeFilesToActiveTab(files) {
+  if (!files.length) return;
+  if (state.tab === 'convert') return addConvertFiles(files);
+  if (state.tab === 'resize') return loadResizeFile(files[0]);
+  if (state.tab === 'exif') return loadExifFile(files[0]);
+  if (state.tab === 'crop') return loadCropFile(files[0]);
+  if (state.tab === 'export') return loadExportFile(files[0]);
+  if (state.tab === 'watermark') return addWatermarkFiles(files);
+  if (state.tab === 'to-pdf') return addPdfFiles(files);
 }
 
 function renderPresets() {
@@ -330,6 +434,7 @@ function updateConvertReadout() {
     $('convert-before').textContent = '—';
     $('convert-after').textContent = '—';
     $('convert-savings').textContent = '—';
+    $('convert-savings-card')?.classList.remove('is-ready');
     setPreview($('convert-before-preview'));
     setPreview($('convert-after-preview'));
     return;
@@ -337,6 +442,7 @@ function updateConvertReadout() {
   $('convert-before').textContent = formatBytes(item.file.size);
   $('convert-after').textContent = item.result ? formatBytes(item.result.size) : '—';
   $('convert-savings').textContent = item.result ? formatSavings(item.file.size, item.result.size) : '—';
+  $('convert-savings-card')?.classList.toggle('is-ready', Boolean(item.result));
   setPreview($('convert-before-preview'), item.file);
   setPreview($('convert-after-preview'), item.result);
 }
@@ -353,7 +459,10 @@ async function addConvertFiles(files) {
   state.convert.selected = Math.max(0, state.convert.items.length - 1);
   renderConvertList();
   updateConvertReadout();
-  if (state.convert.items.length) await processConvertBatch();
+  if (state.convert.items.length) {
+    await processConvertBatch();
+    revealResult('#convert-stats');
+  }
 }
 
 async function processConvertBatch(announceDone = false) {
@@ -946,7 +1055,11 @@ function bindUi() {
   });
 
   bindDropzone($('resize-drop'), $('resize-file'), (files) => loadResizeFile(files[0]));
-  $('resize-sample').addEventListener('click', async () => loadResizeFile(await sampleFile()));
+  $('resize-sample').addEventListener('click', async () => {
+    await loadResizeFile(await sampleFile());
+    await runResize();
+    revealResult('#resize-after-preview');
+  });
   $('resize-width').addEventListener('change', () => syncResize('width'));
   $('resize-height').addEventListener('change', () => syncResize('height'));
   $('resize-run').addEventListener('click', runResize);
@@ -955,7 +1068,10 @@ function bindUi() {
   });
 
   bindDropzone($('exif-drop'), $('exif-file'), (files) => loadExifFile(files[0]));
-  $('exif-sample').addEventListener('click', async () => loadExifFile(await sampleFile()));
+  $('exif-sample').addEventListener('click', async () => {
+    await loadExifFile(await sampleExifFile());
+    revealResult('#exif-flags');
+  });
   $('exif-inspect').addEventListener('click', () => {
     if (!state.exif.info) showError('exif-error', t('needFile'));
     else renderExifInfo();
@@ -963,14 +1079,22 @@ function bindUi() {
   $('exif-strip').addEventListener('click', stripExifDownload);
 
   bindDropzone($('crop-drop'), $('crop-file'), (files) => loadCropFile(files[0]));
-  $('crop-sample').addEventListener('click', async () => loadCropFile(await sampleFile()));
+  $('crop-sample').addEventListener('click', async () => {
+    await loadCropFile(await sampleFile());
+    await runCrop();
+    revealResult('#crop-after-preview');
+  });
   $('crop-run').addEventListener('click', runCrop);
   $('crop-download').addEventListener('click', () => {
     if (state.crop.blob) downloadBlob(state.crop.blob, replaceExt(state.crop.file?.name || 'cropped.png', 'png'));
   });
 
   bindDropzone($('export-drop'), $('export-file'), (files) => loadExportFile(files[0]));
-  $('export-sample').addEventListener('click', async () => loadExportFile(await sampleFile()));
+  $('export-sample').addEventListener('click', async () => {
+    await loadExportFile(await sampleFile());
+    await generateBase64();
+    revealResult('#export-b64');
+  });
   $('export-base64').addEventListener('click', generateBase64);
   $('export-copy-b64').addEventListener('click', () => copyText($('export-b64').value));
   $('export-copy-css').addEventListener('click', () => copyText($('export-css').value));
@@ -993,7 +1117,10 @@ function bindUi() {
     $(id).addEventListener('change', liveWatermark);
   }
   bindDropzone($('watermark-drop'), $('watermark-file'), addWatermarkFiles);
-  $('watermark-sample').addEventListener('click', async () => addWatermarkFiles([await sampleFile()]));
+  $('watermark-sample').addEventListener('click', async () => {
+    await addWatermarkFiles([await sampleFile()]);
+    revealResult('#watermark-after-preview');
+  });
   $('watermark-run').addEventListener('click', () => processWatermarkBatch(true));
   $('watermark-download').addEventListener('click', () => {
     const item = state.watermark.items[state.watermark.selected];
@@ -1009,7 +1136,11 @@ function bindUi() {
   });
 
   bindDropzone($('pdf-drop'), $('pdf-file'), addPdfFiles);
-  $('pdf-sample').addEventListener('click', async () => addPdfFiles([await sampleFile()]));
+  $('pdf-sample').addEventListener('click', async () => {
+    await addPdfFiles([await sampleFile()]);
+    await buildPdf();
+    revealResult('#pdf-status');
+  });
   $('pdf-page').addEventListener('change', () => {
     state.pdf.blob = null;
     renderPdfPreview();
@@ -1023,6 +1154,13 @@ function bindUi() {
     if (!state.pdf.blob) await buildPdf();
     if (state.pdf.blob) downloadBlob(state.pdf.blob, 'imgclean-images.pdf');
   });
+  document.addEventListener('paste', async (event) => {
+    const files = await filesFromClipboard(event.clipboardData);
+    if (!files.length) return;
+    event.preventDefault();
+    await routeFilesToActiveTab(files);
+  });
+
   $('pdf-clear').addEventListener('click', () => {
     state.pdf.items = [];
     state.pdf.selected = 0;

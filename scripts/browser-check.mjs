@@ -39,11 +39,13 @@ async function main() {
   await page.goto(`${BASE}/?lang=en&tab=convert`, { waitUntil: 'networkidle' });
   const badge = await page.locator('#privacy-badge').innerText();
   assert(badge.includes('100% Local — Images Never Leave Your Device'), `English privacy badge missing: ${badge}`);
-  assert((await page.locator('h1').innerText()) === 'ImgClean Local', 'App title missing');
+  assert((await page.locator('h1').innerText()) === 'Compress and clean photos on this device', 'Benefit headline missing');
+  assert((await page.locator('#convert-sample').innerText()) === 'Try an example', 'Example button copy missing');
   assert(await page.locator('#guide-en').isVisible(), 'English guides should be visible');
 
   await page.click('#convert-sample');
   await page.waitForSelector('#convert-before-preview img');
+  await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');
   await page.click('#convert-run');
   await page.waitForFunction(() => document.querySelector('#convert-after')?.textContent !== '—');
   const after = await page.locator('#convert-after').innerText();
@@ -72,7 +74,7 @@ async function main() {
 
   await page.click('#tab-resize');
   await page.click('#resize-sample');
-  await page.waitForSelector('#resize-before-preview img');
+  await page.waitForSelector('#resize-after-preview img');
   await page.click('[data-preset="og"]');
   await page.click('#resize-run');
   await page.waitForSelector('#resize-after-preview img');
@@ -85,16 +87,16 @@ async function main() {
 
   await page.click('#tab-crop');
   await page.click('#crop-sample');
-  await page.waitForSelector('#crop-before-preview img');
+  await page.waitForSelector('#crop-after-preview img');
   await page.selectOption('#crop-ratio', '1:1');
   await page.click('#crop-run');
-  await page.waitForSelector('#crop-after-preview img');
+  await page.waitForFunction(() => document.querySelector('#crop-result-meta')?.textContent.includes('540×540'));
   const cropMeta = await page.locator('#crop-result-meta').innerText();
   assert(cropMeta.includes('540×540'), `Crop result was not square: ${cropMeta}`);
 
   await page.click('#tab-export');
   await page.click('#export-sample');
-  await page.waitForSelector('#export-preview img');
+  await page.waitForFunction(() => document.querySelector('#export-b64')?.value.startsWith('data:'));
   await page.click('#export-base64');
   await page.waitForFunction(() => document.querySelector('#export-b64')?.value.startsWith('data:'));
   const dataUri = await page.locator('#export-b64').inputValue();
@@ -111,7 +113,7 @@ async function main() {
 
   await page.click('#tab-to-pdf');
   await page.click('#pdf-sample');
-  await page.waitForSelector('#pdf-preview canvas');
+  await page.waitForFunction(() => !document.querySelector('#pdf-status')?.classList.contains('hidden'));
   await page.click('#pdf-sample');
   await page.waitForFunction(() => document.querySelector('#pdf-count')?.textContent === '2');
   await page.click('#pdf-run');
@@ -147,6 +149,9 @@ async function main() {
   assert((sitemapText.match(/<loc>/g) || []).length === 25, 'Sitemap should list 25 URLs');
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/?lang=en&tab=convert`, { waitUntil: 'networkidle' });
+  const dropBox = await page.locator('#convert-drop').boundingBox();
+  assert(dropBox && dropBox.y + 24 < 844, `Mobile drop zone should start on the first screen, y=${dropBox && dropBox.y}`);
   await page.goto(`${BASE}/?lang=en&tab=crop`, { waitUntil: 'networkidle' });
   assert(await page.locator('#panel-crop').isVisible(), 'Crop panel should open from deep link');
   await page.goto(`${BASE}/?lang=en&tab=watermark`, { waitUntil: 'networkidle' });
