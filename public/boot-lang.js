@@ -37,6 +37,8 @@
     clearFiles: 'Clear list',
     previewBefore: 'Before preview',
     previewAfter: 'After preview',
+    zoomOriginal: 'Original 200%',
+    zoomResult: 'Result 200%',
     emptyPreview: 'Drop an image or try an example to see the preview here',
     footerGumroad: '$0+ free starter',
     resultCtaTitle: 'Next local step',

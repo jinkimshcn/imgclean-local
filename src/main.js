@@ -251,85 +251,117 @@ async function fileToImage(file) {
   return loadImageFromBlob(file);
 }
 
+function hash2(x, y) {
+  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+
+function valueNoise(x, y) {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const fx = x - x0;
+  const fy = y - y0;
+  const sx = fx * fx * (3 - 2 * fx);
+  const sy = fy * fy * (3 - 2 * fy);
+  const n00 = hash2(x0, y0);
+  const n10 = hash2(x0 + 1, y0);
+  const n01 = hash2(x0, y0 + 1);
+  const n11 = hash2(x0 + 1, y0 + 1);
+  const nx0 = n00 + (n10 - n00) * sx;
+  const nx1 = n01 + (n11 - n01) * sx;
+  return nx0 + (nx1 - nx0) * sy;
+}
+
+function fbm(x, y, octaves) {
+  let amp = 0.5;
+  let freq = 1;
+  let sum = 0;
+  let norm = 0;
+  for (let i = 0; i < octaves; i += 1) {
+    sum += amp * valueNoise(x * freq, y * freq);
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.03;
+  }
+  return sum / norm;
+}
+
+function mixChannel(a, b, t) {
+  return a + (b - a) * t;
+}
+
 function makeSampleBlob() {
+  const width = 960;
+  const height = 540;
   const canvas = document.createElement('canvas');
-  canvas.width = 960;
-  canvas.height = 540;
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext('2d');
-  const sky = ctx.createLinearGradient(0, 0, 0, 280);
-  sky.addColorStop(0, '#3d6f9c');
-  sky.addColorStop(0.45, '#7aa3c4');
-  sky.addColorStop(1, '#d7c4a4');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 960, 540);
+  const image = ctx.createImageData(width, height);
+  const data = image.data;
+  const horizon = height * 0.39;
 
-  ctx.fillStyle = 'rgba(255,255,255,0.28)';
-  for (const cloud of [[90, 70, 70], [210, 58, 54], [430, 86, 80], [560, 64, 48]]) {
-    ctx.beginPath();
-    ctx.ellipse(cloud[0], cloud[1], cloud[2], cloud[2] * 0.42, 0, 0, Math.PI * 2);
-    ctx.fill();
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const i = (y * width + x) * 4;
+      const nx = x / width;
+      const ny = y / height;
+      const grain = (hash2(x * 0.91, y * 1.17) - 0.5) * 14;
+      let r;
+      let g;
+      let b;
+
+      if (y < horizon + 8) {
+        const skyT = y / horizon;
+        r = mixChannel(92, 168, skyT);
+        g = mixChannel(128, 184, skyT);
+        b = mixChannel(168, 198, skyT);
+        const wisps = fbm(nx * 3.2, ny * 6.4, 5);
+        const cloud = Math.max(0, wisps - 0.52) * 1.8;
+        r = mixChannel(r, 226, Math.min(0.55, cloud));
+        g = mixChannel(g, 230, Math.min(0.55, cloud));
+        b = mixChannel(b, 234, Math.min(0.55, cloud));
+        const hazeBand = Math.max(0, (y - (horizon - 28)) / 36);
+        r = mixChannel(r, 186, hazeBand * 0.45);
+        g = mixChannel(g, 196, hazeBand * 0.45);
+        b = mixChannel(b, 204, hazeBand * 0.45);
+      } else {
+        const depth = (y - horizon) / (height - horizon);
+        const persp = 0.18 + depth * 1.35;
+        const wx = (nx - 0.5) / persp;
+        const wz = 1.8 / persp;
+        const elev = fbm(wx * 1.7 + 4.2, wz * 1.4, 6);
+        const moist = fbm(wx * 3.1 + 9.5, wz * 2.2, 5);
+        const blades = fbm(wx * 38 + depth * 12, wz * 34, 4);
+        const grit = fbm(wx * 72, wz * 68, 3);
+        const hx = fbm((wx + 0.01) * 1.7 + 4.2, wz * 1.4, 5) - fbm((wx - 0.01) * 1.7 + 4.2, wz * 1.4, 5);
+        const hz = fbm(wx * 1.7 + 4.2, (wz + 0.01) * 1.4, 5) - fbm(wx * 1.7 + 4.2, (wz - 0.01) * 1.4, 5);
+        const light = Math.max(0.35, Math.min(1.05, 0.7 - hx * 8 - hz * 5));
+        const dirt = Math.max(0, 0.42 - moist) * 1.4;
+        const rock = Math.max(0, elev - 0.62) * 2.2;
+        r = mixChannel(58, 118, light) + blades * 22 + grit * 10;
+        g = mixChannel(86, 142, light) + blades * 26 + grit * 8;
+        b = mixChannel(42, 72, light) + blades * 10;
+        r = mixChannel(r, 132, dirt);
+        g = mixChannel(g, 112, dirt);
+        b = mixChannel(b, 72, dirt);
+        r = mixChannel(r, 118, rock);
+        g = mixChannel(g, 116, rock);
+        b = mixChannel(b, 108, rock);
+        const haze = Math.max(0, 1 - depth * 1.55);
+        r = mixChannel(r, 168, haze * 0.42);
+        g = mixChannel(g, 180, haze * 0.42);
+        b = mixChannel(b, 190, haze * 0.42);
+      }
+
+      data[i] = Math.max(0, Math.min(255, r + grain));
+      data[i + 1] = Math.max(0, Math.min(255, g + grain * 0.92));
+      data[i + 2] = Math.max(0, Math.min(255, b + grain * 0.8));
+      data[i + 3] = 255;
+    }
   }
 
-  ctx.fillStyle = '#6d8a58';
-  ctx.beginPath();
-  ctx.moveTo(0, 300);
-  ctx.bezierCurveTo(160, 240, 340, 350, 520, 286);
-  ctx.bezierCurveTo(700, 226, 820, 318, 960, 268);
-  ctx.lineTo(960, 540);
-  ctx.lineTo(0, 540);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = '#3d5a40';
-  ctx.beginPath();
-  ctx.moveTo(0, 378);
-  ctx.bezierCurveTo(200, 330, 430, 430, 650, 362);
-  ctx.bezierCurveTo(790, 324, 880, 396, 960, 350);
-  ctx.lineTo(960, 540);
-  ctx.lineTo(0, 540);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = '#b79a68';
-  ctx.beginPath();
-  ctx.moveTo(0, 468);
-  ctx.quadraticCurveTo(240, 448, 480, 472);
-  ctx.quadraticCurveTo(740, 498, 960, 458);
-  ctx.lineTo(960, 540);
-  ctx.lineTo(0, 540);
-  ctx.closePath();
-  ctx.fill();
-
-  for (let i = 0; i < 42; i += 1) {
-    const x = 8 + i * 23;
-    ctx.fillStyle = i % 3 === 0 ? '#2a4332' : i % 3 === 1 ? '#355844' : '#2f4d38';
-    ctx.beginPath();
-    ctx.moveTo(x, 452);
-    ctx.lineTo(x + 9, 392 - (i % 7) * 7);
-    ctx.lineTo(x + 18, 452);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  ctx.strokeStyle = 'rgba(46, 78, 42, 0.55)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 220; i += 1) {
-    const x = (i * 37) % 960;
-    const y = 400 + ((i * 19) % 130);
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + ((i % 5) - 2), y - 8 - (i % 6));
-    ctx.stroke();
-  }
-
-  const pixels = ctx.getImageData(0, 0, 960, 540);
-  for (let i = 0; i < pixels.data.length; i += 4) {
-    const n = ((i * 17) % 41) - 20;
-    pixels.data[i] = Math.max(0, Math.min(255, pixels.data[i] + n));
-    pixels.data[i + 1] = Math.max(0, Math.min(255, pixels.data[i + 1] + ((i * 11) % 29) - 14));
-    pixels.data[i + 2] = Math.max(0, Math.min(255, pixels.data[i + 2] + ((i * 5) % 23) - 11));
-  }
-  ctx.putImageData(pixels, 0, 0);
+  ctx.putImageData(image, 0, 0);
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }
 
@@ -502,7 +534,45 @@ function renderConvertList() {
   });
 }
 
-function updateConvertReadout() {
+function clearZoomCanvas(canvas) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+async function drawZoomCrop(canvas, blob) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!blob) return;
+  const image = await loadImageFromBlob(blob);
+  const cropW = Math.max(1, Math.floor(canvas.width / 2));
+  const cropH = Math.max(1, Math.floor(canvas.height / 2));
+  const sx = Math.max(0, Math.floor((image.naturalWidth - cropW) / 2));
+  const sy = Math.max(0, Math.floor((image.naturalHeight - cropH) / 2));
+  ctx.drawImage(image, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
+}
+
+async function updateConvertZoom(item) {
+  const beforeCanvas = $('convert-zoom-before');
+  const afterCanvas = $('convert-zoom-after');
+  if (!item) {
+    clearZoomCanvas(beforeCanvas);
+    clearZoomCanvas(afterCanvas);
+    if ($('convert-zoom-before-size')) $('convert-zoom-before-size').textContent = '—';
+    if ($('convert-zoom-after-size')) $('convert-zoom-after-size').textContent = '—';
+    return;
+  }
+  if ($('convert-zoom-before-size')) $('convert-zoom-before-size').textContent = formatBytes(item.file.size);
+  if ($('convert-zoom-after-size')) {
+    $('convert-zoom-after-size').textContent = item.result ? formatBytes(item.result.size) : '—';
+  }
+  await drawZoomCrop(beforeCanvas, item.file);
+  await drawZoomCrop(afterCanvas, item.result);
+}
+
+async function updateConvertReadout() {
   const item = state.convert.items[state.convert.selected];
   if (!item) {
     $('convert-before').textContent = '—';
@@ -512,6 +582,7 @@ function updateConvertReadout() {
     if ($('convert-download')) $('convert-download').disabled = true;
     setPreview($('convert-before-preview'));
     setPreview($('convert-after-preview'));
+    await updateConvertZoom(null);
     return;
   }
   $('convert-before').textContent = formatBytes(item.file.size);
@@ -521,6 +592,7 @@ function updateConvertReadout() {
   if ($('convert-download')) $('convert-download').disabled = !item.result;
   setPreview($('convert-before-preview'), item.file);
   setPreview($('convert-after-preview'), item.result);
+  await updateConvertZoom(item);
 }
 
 async function addConvertFiles(files) {
@@ -534,7 +606,7 @@ async function addConvertFiles(files) {
   }
   state.convert.selected = Math.max(0, state.convert.items.length - 1);
   renderConvertList();
-  updateConvertReadout();
+  await updateConvertReadout();
   if (state.convert.items.length) {
     await processConvertBatch();
     revealResult('#convert-result');
@@ -560,7 +632,7 @@ async function processConvertBatch(announceDone = false) {
     }
   }
   renderConvertList();
-  updateConvertReadout();
+  await updateConvertReadout();
   updateResultCta();
   if (announceDone && state.convert.items.some((item) => item.result)) announce(t('done'));
 }

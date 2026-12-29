@@ -73,5 +73,12 @@ describe('first-screen UX copy and structure', () => {
     assert.equal((html.match(/data-i18n="loadSample"/g) || []).length, 7);
     assert.match(main, /addConvertFiles\(\[await sampleFile\(\)\]\)/);
     assert.match(css, /scroll-margin-top:\s*var\(--header-h\)/);
+    assert.match(html, /id="convert-zoom-before"/);
+    assert.match(html, /원본 200%/);
+    assert.equal(STRINGS.en.zoomOriginal, 'Original 200%');
+    assert.equal(STRINGS.ko.zoomResult, '결과 200%');
+    assert.match(css, /image-rendering:\s*pixelated/);
+    assert.match(main, /function fbm/);
+    assert.equal(main.includes('createRadialGradient'), false);
   });
 });

@@ -10,6 +10,41 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function parseRgb(value) {
+  const match = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (!match) throw new Error(`Unparsed color: ${value}`);
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function channelLuminance(channel) {
+  const value = channel / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+function contrastRatio(foreground, background) {
+  const l1 = 0.2126 * channelLuminance(foreground[0]) + 0.7152 * channelLuminance(foreground[1]) + 0.0722 * channelLuminance(foreground[2]);
+  const l2 = 0.2126 * channelLuminance(background[0]) + 0.7152 * channelLuminance(background[1]) + 0.0722 * channelLuminance(background[2]);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+async function measurePrimaryContrast(page, label) {
+  const sample = await page.evaluate(() => {
+    const button = document.querySelector('#convert-drop .file-btn.btn-primary');
+    const text = button.querySelector('span') || button;
+    const textStyle = getComputedStyle(text);
+    const buttonStyle = getComputedStyle(button);
+    return {
+      color: textStyle.color,
+      background: buttonStyle.backgroundColor
+    };
+  });
+  const ratio = contrastRatio(parseRgb(sample.color), parseRgb(sample.background));
+  assert(ratio >= 4.5, `${label} primary contrast ${ratio.toFixed(2)} (${sample.color} on ${sample.background})`);
+  return { label, ratio, color: sample.color, background: sample.background };
+}
+
 async function main() {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
@@ -42,6 +77,26 @@ async function main() {
     assert(!hangul.test(text), `${label} visible text contains Hangul: ${text.match(hangul)?.[0] || ''}`);
   }
 
+  const contrastRows = [];
+  for (const viewport of [
+    { name: 'desktop', width: 1280, height: 800 },
+    { name: 'mobile', width: 390, height: 844 }
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    for (const lang of ['en', 'ko']) {
+      await page.goto(`${BASE}/?lang=${lang}&tab=convert`, { waitUntil: 'networkidle' });
+      contrastRows.push(await measurePrimaryContrast(page, `${viewport.name} ${lang} default`));
+      await page.hover('#convert-drop .file-btn.btn-primary');
+      contrastRows.push(await measurePrimaryContrast(page, `${viewport.name} ${lang} hover`));
+      await page.focus('#convert-file');
+      contrastRows.push(await measurePrimaryContrast(page, `${viewport.name} ${lang} focus`));
+    }
+  }
+  for (const row of contrastRows) {
+    console.log(`contrast ${row.label}: ${row.ratio.toFixed(2)} ${row.color} on ${row.background}`);
+  }
+
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${BASE}/?lang=en&tab=convert`, { waitUntil: 'networkidle' });
   const badge = await page.locator('#privacy-badge').innerText();
   assert(badge.includes('100% Local — Images Never Leave Your Device'), `English privacy badge missing: ${badge}`);
@@ -82,6 +137,17 @@ async function main() {
   const after = await page.locator('#convert-after').innerText();
   assert(after !== '—', 'Convert after size missing');
   assert(await page.locator('#convert-after-preview img').count(), 'Convert preview missing');
+  assert((await page.locator('#convert-zoom h3').nth(0).innerText()) === 'Original 200%', 'Original zoom label missing');
+  assert((await page.locator('#convert-zoom h3').nth(1).innerText()) === 'Result 200%', 'Result zoom label missing');
+  assert((await page.locator('#convert-zoom-before-size').innerText()) !== '—', 'Original zoom size missing');
+  assert((await page.locator('#convert-zoom-after-size').innerText()) !== '—', 'Result zoom size missing');
+  const zoomDrawn = await page.evaluate(() => {
+    const canvas = document.querySelector('#convert-zoom-after');
+    const ctx = canvas.getContext('2d');
+    const pixel = ctx.getImageData(10, 10, 1, 1).data;
+    return pixel[3] > 0;
+  });
+  assert(zoomDrawn, 'Result zoom canvas should be drawn');
   assert(await page.locator('#result-cta').isVisible(), 'Result CTA should appear after convert');
   assert(await page.locator('#result-cta-primary[href*="pdf-local"]').count(), 'Convert result CTA should point at PDF Local');
   const enResultHref = await page.locator('#result-cta-store').getAttribute('href');
