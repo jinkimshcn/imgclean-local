@@ -81,4 +81,11 @@ describe('first-screen UX copy and structure', () => {
     assert.match(main, /function fbm/);
     assert.equal(main.includes('createRadialGradient'), false);
   });
+
+  it('stacks the zoom comparison on mobile and keeps canvases inside the card', () => {
+    assert.match(css, /\.zoom-compare \{[\s\S]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+    assert.match(css, /\.zoom-card \{\s*min-width:\s*0;/);
+    assert.match(css, /\.zoom-frame canvas \{[\s\S]*max-width:\s*100%/);
+    assert.match(css, /@media \(max-width: 640px\) \{[\s\S]*\.zoom-compare \{[\s\S]*grid-template-columns:\s*1fr/);
+  });
 });

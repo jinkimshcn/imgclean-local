@@ -29,6 +29,33 @@ function contrastRatio(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+async function measureOverflow(page) {
+  return page.evaluate(() => {
+    const root = document.documentElement;
+    const overflowing = [...document.querySelectorAll('body *')]
+      .filter((node) => {
+        const rect = node.getBoundingClientRect();
+        return rect.width > 0 && (rect.right > root.clientWidth + 0.5 || rect.left < -0.5);
+      })
+      .slice(0, 8)
+      .map((node) => `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ''}${node.className ? `.${String(node.className).split(' ')[0]}` : ''}`);
+    return {
+      scrollWidth: root.scrollWidth,
+      clientWidth: root.clientWidth,
+      overflowing
+    };
+  });
+}
+
+async function assertNoHorizontalOverflow(page, label) {
+  const metrics = await measureOverflow(page);
+  assert(
+    metrics.scrollWidth === metrics.clientWidth,
+    `${label} horizontal overflow: scrollWidth ${metrics.scrollWidth} vs clientWidth ${metrics.clientWidth}; ${metrics.overflowing.join(', ')}`
+  );
+  return metrics;
+}
+
 async function measurePrimaryContrast(page, label) {
   const sample = await page.evaluate(() => {
     const button = document.querySelector('#convert-drop .file-btn.btn-primary');
@@ -289,6 +316,31 @@ async function main() {
   assert(await page.locator('#panel-watermark').isVisible(), 'Watermark panel should open from deep link');
   await page.goto(`${BASE}/?lang=en&tab=to-pdf`, { waitUntil: 'networkidle' });
   assert(await page.locator('#panel-to-pdf').isVisible(), 'PDF panel should open from deep link');
+
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const lang of ['en', 'ko']) {
+      await page.goto(`${BASE}/?lang=${lang}&tab=convert`, { waitUntil: 'networkidle' });
+      await page.click('#convert-sample');
+      await page.waitForSelector('#convert-after-preview img');
+      await page.waitForFunction(() => document.querySelector('#convert-zoom-after-size')?.textContent !== '—');
+      const metrics = await assertNoHorizontalOverflow(page, `${width}px ${lang} result`);
+      console.log(`overflow ${width}px ${lang} result: scrollWidth ${metrics.scrollWidth} clientWidth ${metrics.clientWidth}`);
+      const zoomFit = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('#convert-zoom .zoom-frame')];
+        const viewport = document.documentElement.clientWidth;
+        return cards.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, width: rect.width, viewport };
+        });
+      });
+      assert(zoomFit.length === 2, `${width}px ${lang} expected two zoom frames`);
+      for (const [index, frame] of zoomFit.entries()) {
+        assert(frame.left >= 8, `${width}px ${lang} zoom frame ${index} left ${frame.left}`);
+        assert(frame.right <= frame.viewport - 8, `${width}px ${lang} zoom frame ${index} right ${frame.right} vs viewport ${frame.viewport}`);
+      }
+    }
+  }
 
   const shot = join(tmpdir(), 'imgclean-browser.png');
   await page.screenshot({ path: shot, fullPage: true });

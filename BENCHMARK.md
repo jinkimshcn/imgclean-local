@@ -81,3 +81,5 @@ Before captures are from the live site. After captures are from this branch.
 - `docs/benchmark-captures/after_mobile_kr_result.png`
 - `docs/benchmark-captures/after_mobile_en_first.png`
 - `docs/benchmark-captures/after_mobile_en_result.png`
+- `docs/benchmark-captures/after_mobile360_kr_result.png`
+- `docs/benchmark-captures/after_mobile360_en_result.png`
